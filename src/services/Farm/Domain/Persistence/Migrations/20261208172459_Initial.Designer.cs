@@ -11,7 +11,7 @@ using Smartagri.Farm.Domain.Persistence;
 namespace Smartagri.Farm.Domain.Persistence.Migrations
 {
     [DbContext(typeof(FarmDbContext))]
-    [Migration("20261208160121_Initial")]
+    [Migration("20261208172459_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -19,7 +19,7 @@ namespace Smartagri.Farm.Domain.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("farm")
+                .HasDefaultSchema("app_farm")
                 .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 

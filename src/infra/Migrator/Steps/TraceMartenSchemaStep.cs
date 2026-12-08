@@ -5,7 +5,7 @@ using Smartagri.Trace.Domain.Persistence;
 
 namespace Smartagri.Migrator.Steps;
 
-/// <summary>Creates / updates the Marten schema (<c>trace</c>) of the Trace service.</summary>
+/// <summary>Creates / updates the Marten schema (<c>app_trace</c>) of the Trace service.</summary>
 public sealed class TraceMartenSchemaStep(OwnerConnection connection, ILogger<TraceMartenSchemaStep> logger) : IMigrationStep
 {
     /// <inheritdoc />

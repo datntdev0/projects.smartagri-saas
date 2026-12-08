@@ -12,11 +12,11 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.EnsureSchema(
-                name: "admin");
+                name: "app_admin");
 
             migrationBuilder.CreateTable(
                 name: "OpenIddictApplications",
-                schema: "admin",
+                schema: "app_admin",
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "text", nullable: false),
@@ -43,7 +43,7 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "OpenIddictScopes",
-                schema: "admin",
+                schema: "app_admin",
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "text", nullable: false),
@@ -63,7 +63,7 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
 
             migrationBuilder.CreateTable(
                 name: "OpenIddictAuthorizations",
-                schema: "admin",
+                schema: "app_admin",
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "text", nullable: false),
@@ -82,14 +82,14 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
                     table.ForeignKey(
                         name: "FK_OpenIddictAuthorizations_OpenIddictApplications_Application~",
                         column: x => x.ApplicationId,
-                        principalSchema: "admin",
+                        principalSchema: "app_admin",
                         principalTable: "OpenIddictApplications",
                         principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
                 name: "OpenIddictTokens",
-                schema: "admin",
+                schema: "app_admin",
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "text", nullable: false),
@@ -112,52 +112,52 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
                     table.ForeignKey(
                         name: "FK_OpenIddictTokens_OpenIddictApplications_ApplicationId",
                         column: x => x.ApplicationId,
-                        principalSchema: "admin",
+                        principalSchema: "app_admin",
                         principalTable: "OpenIddictApplications",
                         principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_OpenIddictTokens_OpenIddictAuthorizations_AuthorizationId",
                         column: x => x.AuthorizationId,
-                        principalSchema: "admin",
+                        principalSchema: "app_admin",
                         principalTable: "OpenIddictAuthorizations",
                         principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_OpenIddictApplications_ClientId",
-                schema: "admin",
+                schema: "app_admin",
                 table: "OpenIddictApplications",
                 column: "ClientId",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_OpenIddictAuthorizations_ApplicationId_Status_Subject_Type",
-                schema: "admin",
+                schema: "app_admin",
                 table: "OpenIddictAuthorizations",
                 columns: new[] { "ApplicationId", "Status", "Subject", "Type" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_OpenIddictScopes_Name",
-                schema: "admin",
+                schema: "app_admin",
                 table: "OpenIddictScopes",
                 column: "Name",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_OpenIddictTokens_ApplicationId_Status_Subject_Type",
-                schema: "admin",
+                schema: "app_admin",
                 table: "OpenIddictTokens",
                 columns: new[] { "ApplicationId", "Status", "Subject", "Type" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_OpenIddictTokens_AuthorizationId",
-                schema: "admin",
+                schema: "app_admin",
                 table: "OpenIddictTokens",
                 column: "AuthorizationId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_OpenIddictTokens_ReferenceId",
-                schema: "admin",
+                schema: "app_admin",
                 table: "OpenIddictTokens",
                 column: "ReferenceId",
                 unique: true);
@@ -168,19 +168,19 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "OpenIddictScopes",
-                schema: "admin");
+                schema: "app_admin");
 
             migrationBuilder.DropTable(
                 name: "OpenIddictTokens",
-                schema: "admin");
+                schema: "app_admin");
 
             migrationBuilder.DropTable(
                 name: "OpenIddictAuthorizations",
-                schema: "admin");
+                schema: "app_admin");
 
             migrationBuilder.DropTable(
                 name: "OpenIddictApplications",
-                schema: "admin");
+                schema: "app_admin");
         }
     }
 }

@@ -12,7 +12,7 @@ using Smartagri.Admin.Domain.Persistence;
 namespace Smartagri.Admin.Domain.Persistence.Migrations
 {
     [DbContext(typeof(AdminDbContext))]
-    [Migration("20261208160312_Initial")]
+    [Migration("20261208172449_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -20,7 +20,7 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("admin")
+                .HasDefaultSchema("app_admin")
                 .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -88,7 +88,7 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
                     b.HasIndex("ClientId")
                         .IsUnique();
 
-                    b.ToTable("OpenIddictApplications", "admin");
+                    b.ToTable("OpenIddictApplications", "app_admin");
                 });
 
             modelBuilder.Entity("OpenIddict.EntityFrameworkCore.Models.OpenIddictEntityFrameworkCoreAuthorization", b =>
@@ -130,7 +130,7 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
 
                     b.HasIndex("ApplicationId", "Status", "Subject", "Type");
 
-                    b.ToTable("OpenIddictAuthorizations", "admin");
+                    b.ToTable("OpenIddictAuthorizations", "app_admin");
                 });
 
             modelBuilder.Entity("OpenIddict.EntityFrameworkCore.Models.OpenIddictEntityFrameworkCoreScope", b =>
@@ -171,7 +171,7 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("OpenIddictScopes", "admin");
+                    b.ToTable("OpenIddictScopes", "app_admin");
                 });
 
             modelBuilder.Entity("OpenIddict.EntityFrameworkCore.Models.OpenIddictEntityFrameworkCoreToken", b =>
@@ -231,7 +231,7 @@ namespace Smartagri.Admin.Domain.Persistence.Migrations
 
                     b.HasIndex("ApplicationId", "Status", "Subject", "Type");
 
-                    b.ToTable("OpenIddictTokens", "admin");
+                    b.ToTable("OpenIddictTokens", "app_admin");
                 });
 
             modelBuilder.Entity("OpenIddict.EntityFrameworkCore.Models.OpenIddictEntityFrameworkCoreAuthorization", b =>

@@ -11,7 +11,7 @@ using Smartagri.Coop.Domain.Persistence;
 namespace Smartagri.Coop.Domain.Persistence.Migrations
 {
     [DbContext(typeof(CoopDbContext))]
-    [Migration("20261208160242_Initial")]
+    [Migration("20261208172454_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -19,7 +19,7 @@ namespace Smartagri.Coop.Domain.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("coop")
+                .HasDefaultSchema("app_coop")
                 .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 

@@ -1,6 +1,6 @@
 -- Local development bootstrap. Runs once, on an empty data volume only.
 -- Executed by the postgres superuser against POSTGRES_DB (smartagri).
--- Schemas (admin/coop/farm/trace) are created later by the Migrator, not here.
+-- Schemas (app_admin/app_coop/app_farm/app_trace) are created later by the Migrator, not here.
 
 -- Owner role: used only by the Migrator (DDL, schema creation, RLS policies).
 CREATE ROLE smartagri_owner LOGIN PASSWORD 'smartagri_owner';

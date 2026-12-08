@@ -1,8 +1,8 @@
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Smartagri.Farm.Domain.Persistence.Migrations
+namespace Smartagri.Coop.Domain.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class Initial : Migration
@@ -10,8 +10,8 @@ namespace Smartagri.Farm.Domain.Persistence.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.EnsureSchema(
-                name: "farm");
+            // The scaffold has no tables yet: EF emits an empty Up, so make sure the schema owned by Coop exists.
+            migrationBuilder.EnsureSchema(name: CoopDbContext.SchemaName);
         }
 
         /// <inheritdoc />

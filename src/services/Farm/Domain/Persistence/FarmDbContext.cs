@@ -10,7 +10,7 @@ public sealed class FarmDbContext(DbContextOptions<FarmDbContext> options, ITena
     : TenantAwareDbContext(options, tenantContext)
 {
     /// <summary>Name of the PostgreSQL schema owned by the Farm service.</summary>
-    public const string SchemaName = "farm";
+    public const string SchemaName = "app_farm";
 
     /// <inheritdoc />
     protected override void ConfigureModel(ModelBuilder modelBuilder) => modelBuilder.HasDefaultSchema(SchemaName);

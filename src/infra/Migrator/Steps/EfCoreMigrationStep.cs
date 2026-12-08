@@ -16,11 +16,11 @@ public sealed class EfCoreMigrationStep(OwnerConnection connection, ILogger<EfCo
     public async Task RunAsync(CancellationToken cancellationToken)
     {
         await MigrateAsync(
-            new AdminDbContext(Build<AdminDbContext>(AdminDbContextOptions.Configure)), "admin", cancellationToken);
+            new AdminDbContext(Build<AdminDbContext>(AdminDbContextOptions.Configure)), AdminDbContext.Schema, cancellationToken);
         await MigrateAsync(
-            new CoopDbContext(Build<CoopDbContext>(CoopDbContextOptions.Configure)), "coop", cancellationToken);
+            new CoopDbContext(Build<CoopDbContext>(CoopDbContextOptions.Configure)), CoopDbContext.SchemaName, cancellationToken);
         await MigrateAsync(
-            new FarmDbContext(Build<FarmDbContext>(FarmDbContextOptions.Configure)), "farm", cancellationToken);
+            new FarmDbContext(Build<FarmDbContext>(FarmDbContextOptions.Configure)), FarmDbContext.SchemaName, cancellationToken);
     }
 
     private DbContextOptions<TContext> Build<TContext>(

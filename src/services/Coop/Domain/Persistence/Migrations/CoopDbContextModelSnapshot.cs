@@ -16,7 +16,7 @@ namespace Smartagri.Coop.Domain.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasDefaultSchema("coop")
+                .HasDefaultSchema("app_coop")
                 .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 

@@ -2,6 +2,10 @@ using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Npgsql;
+using Smartagri.Admin.Domain.Persistence;
+using Smartagri.Coop.Domain.Persistence;
+using Smartagri.Farm.Domain.Persistence;
+using Smartagri.Trace.Domain.Persistence;
 
 namespace Smartagri.Migrator.Steps;
 
@@ -11,7 +15,12 @@ public sealed partial class AppRoleGrantsStep(
     IOptions<MigratorOptions> options,
     ILogger<AppRoleGrantsStep> logger) : IMigrationStep
 {
-    private static readonly string[] Schemas = ["admin", "coop", "farm", "trace"];
+    private static readonly string[] Schemas = [
+        AdminDbContext.Schema,
+        CoopDbContext.SchemaName,
+        FarmDbContext.SchemaName,
+        TraceMartenConfiguration.SchemaName,
+    ];
 
     /// <inheritdoc />
     public string Name => "Grants for the application role";

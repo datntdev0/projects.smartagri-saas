@@ -12,7 +12,7 @@ public sealed class AdminDbContext(DbContextOptions<AdminDbContext> options, ITe
     : TenantAwareDbContext(options, tenantContext)
 {
     /// <summary>The PostgreSQL schema owned by the Admin service.</summary>
-    public const string Schema = "admin";
+    public const string Schema = "app_admin";
 
     /// <inheritdoc />
     protected override void ConfigureModel(ModelBuilder modelBuilder) => modelBuilder.HasDefaultSchema(Schema);

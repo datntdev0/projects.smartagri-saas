@@ -10,7 +10,7 @@ public sealed class CoopDbContext(DbContextOptions<CoopDbContext> options, ITena
     : TenantAwareDbContext(options, tenantContext)
 {
     /// <summary>Name of the PostgreSQL schema owned by Coop.</summary>
-    public const string SchemaName = "coop";
+    public const string SchemaName = "app_coop";
 
     /// <inheritdoc />
     protected override void ConfigureModel(ModelBuilder modelBuilder)
