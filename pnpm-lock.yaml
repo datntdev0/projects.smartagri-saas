@@ -178,7 +178,7 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
-  src/apps/admin:
+  sources/apps/admin:
     dependencies:
       '@angular/common':
         specifier: 22.3.2
@@ -227,7 +227,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(sass-embedded@1.108.2)(sass@1.108.2))
 
-  src/apps/trace:
+  sources/apps/trace:
     dependencies:
       react:
         specifier: 19.3.1

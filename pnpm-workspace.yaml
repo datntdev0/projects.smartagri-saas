@@ -1,6 +1,6 @@
 packages:
-  - src/apps/admin
-  - src/apps/trace
+  - sources/apps/admin
+  - sources/apps/trace
   - playwright
 allowBuilds:
   '@parcel/watcher': false

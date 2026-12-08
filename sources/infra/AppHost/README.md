@@ -8,7 +8,7 @@ managed by the AppHost; connection strings and object storage settings are in `a
 ```sh
 docker compose -f deploy/local.docker-compose.yml up -d --wait
 pnpm install
-dotnet run --project src/infra/AppHost --launch-profile http
+dotnet run --project sources/infra/AppHost --launch-profile http
 ```
 
 Dashboard: http://localhost:15888 (HTTP only, no dev certificate needed).

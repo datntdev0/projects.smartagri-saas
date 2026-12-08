@@ -41,11 +41,11 @@ pnpm-debug.log*
 .flutter-plugins-dependencies
 .packages
 .fvm/flutter_sdk
-src/apps/farm/build/
-src/apps/farm/android/.gradle/
-src/apps/farm/android/local.properties
-src/apps/farm/ios/Pods/
-src/apps/farm/**/GeneratedPluginRegistrant.*
+sources/apps/farm/build/
+sources/apps/farm/android/.gradle/
+sources/apps/farm/android/local.properties
+sources/apps/farm/ios/Pods/
+sources/apps/farm/**/GeneratedPluginRegistrant.*
 *.iml
 # keep pubspec.lock
 
