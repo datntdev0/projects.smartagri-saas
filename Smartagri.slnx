@@ -1,12 +1,13 @@
 <Solution>
-  <Folder Name="/src/">
-    <Folder Name="/src/infra/" />
-    <Folder Name="/src/shared/" />
-    <Folder Name="/src/services/">
-      <Folder Name="/src/services/Admin/" />
-      <Folder Name="/src/services/Coop/" />
-      <Folder Name="/src/services/Farm/" />
-      <Folder Name="/src/services/Trace/" />
-    </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/infra/" />
+  <Folder Name="/src/shared/">
+    <Project Path="src/shared/BuildingBlocks/Smartagri.BuildingBlocks.csproj" />
+    <Project Path="src/shared/ServiceDefaults/Smartagri.ServiceDefaults.csproj" />
   </Folder>
+  <Folder Name="/src/services/" />
+  <Folder Name="/src/services/Admin/" />
+  <Folder Name="/src/services/Coop/" />
+  <Folder Name="/src/services/Farm/" />
+  <Folder Name="/src/services/Trace/" />
 </Solution>
