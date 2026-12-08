@@ -2,3 +2,8 @@ packages:
   - src/apps/admin
   - src/apps/trace
   - playwright
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
