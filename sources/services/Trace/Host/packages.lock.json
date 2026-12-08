@@ -245,11 +245,6 @@
         "resolved": "4.0.1",
         "contentHash": "jegBasNndmG21G3BmT51suFDCIz/sLN81j+IxmkZ4iWoaDi8LygeHiyNnYbXz5OQh9nCRJFIx1+PJrlYi1Gc9Q=="
       },
-      "Newtonsoft.Json": {
-        "type": "Transitive",
-        "resolved": "13.0.3",
-        "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
-      },
       "Npgsql": {
         "type": "Transitive",
         "resolved": "9.0.4",
@@ -355,11 +350,6 @@
           "Polly.Core": "8.4.2"
         }
       },
-      "RabbitMQ.Client": {
-        "type": "Transitive",
-        "resolved": "7.2.2",
-        "contentHash": "k4b6RnTXpLbsF96V93ooNYxgPMnoA2tEm24B6AXNJr1mG8wwNYdA1XJtgU66L5xqeGyveS7SJriRzlX3cbqQNA=="
-      },
       "Spectre.Console": {
         "type": "Transitive",
         "resolved": "0.55.0",
@@ -417,15 +407,6 @@
           "Weasel.Core": "9.51.0"
         }
       },
-      "WolverineFx.Newtonsoft": {
-        "type": "Transitive",
-        "resolved": "6.67.1",
-        "contentHash": "eptc+PXrntndripNB/UMc7ZB/5DtsYScouN76YAJjnjYndt4+mUBE/XpXCxwZMh+8yQqYcisgCynhqpmXY8DGw==",
-        "dependencies": {
-          "Newtonsoft.Json": "13.0.3",
-          "WolverineFx": "6.67.1"
-        }
-      },
       "smartagri.buildingblocks": {
         "type": "Project",
         "dependencies": {
@@ -434,9 +415,8 @@
           "Asp.Versioning.Mvc.ApiExplorer": "[10.2.1, )",
           "Microsoft.AspNetCore.OpenApi": "[10.0.15, )",
           "Microsoft.EntityFrameworkCore.Relational": "[10.0.15, )",
-          "Scalar.AspNetCore": "[3.4.4, )",
-          "WolverineFx": "[6.67.1, )",
-          "WolverineFx.RabbitMQ": "[6.67.1, )"
+          "RabbitMQ.Client": "[7.3.0, )",
+          "Scalar.AspNetCore": "[3.4.4, )"
         }
       },
       "smartagri.servicedefaults": {
@@ -459,7 +439,8 @@
         "dependencies": {
           "Marten": "[9.64.0, )",
           "Smartagri.BuildingBlocks": "[1.0.0, )",
-          "Smartagri.Trace.Contracts": "[1.0.0, )"
+          "Smartagri.Trace.Contracts": "[1.0.0, )",
+          "WolverineFx": "[6.67.1, )"
         }
       },
       "Asp.Versioning.Http": {
@@ -603,6 +584,12 @@
           "OpenTelemetry.Api": "[1.21.0, 2.0.0)"
         }
       },
+      "RabbitMQ.Client": {
+        "type": "CentralTransitive",
+        "requested": "[7.3.0, )",
+        "resolved": "7.3.0",
+        "contentHash": "6bAg8jxUdOw6exxmaOIpE9QiNr8+rUAaJZrAezxf3RaRJ+YnHgOh7pqqsMaTNHPL7wj8FSNAOtzGoWxSHuqsqw=="
+      },
       "Scalar.AspNetCore": {
         "type": "CentralTransitive",
         "requested": "[3.4.4, )",
@@ -620,17 +607,6 @@
           "JasperFx.Events": "2.102.0",
           "JasperFx.SourceGenerator": "2.102.0",
           "NewId": "4.0.1"
-        }
-      },
-      "WolverineFx.RabbitMQ": {
-        "type": "CentralTransitive",
-        "requested": "[6.67.1, )",
-        "resolved": "6.67.1",
-        "contentHash": "0T1BxrsgSmOTqKtbQbKhlJkI1iB9mdGxVBN4PdByBJsZKpYITrG/JVitcVZZdA1/aAI2pU7jxzSreFWlVJFRmQ==",
-        "dependencies": {
-          "RabbitMQ.Client": "7.2.2",
-          "WolverineFx": "6.67.1",
-          "WolverineFx.Newtonsoft": "6.67.1"
         }
       }
     }

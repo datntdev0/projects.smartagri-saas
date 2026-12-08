@@ -54,12 +54,16 @@
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
   </ItemGroup>
 
-  <!-- Persistence: Marten + Wolverine (events published directly to RabbitMQ, no outbox/EF/Postgres message persistence packages) -->
+  <!-- Persistence: Marten + Wolverine (event sourcing in Trace only; no outbox/EF/Postgres message persistence packages) -->
   <ItemGroup>
     <PackageVersion Include="Marten" Version="9.64.0" />
     <PackageVersion Include="WolverineFx" Version="6.67.1" />
     <PackageVersion Include="WolverineFx.Marten" Version="6.67.1" />
-    <PackageVersion Include="WolverineFx.RabbitMQ" Version="6.67.1" />
+  </ItemGroup>
+
+  <!-- Messaging: integration events published directly to RabbitMQ -->
+  <ItemGroup>
+    <PackageVersion Include="RabbitMQ.Client" Version="7.3.0" />
   </ItemGroup>
 
   <!-- API: versioning, OpenAPI, docs, clients -->

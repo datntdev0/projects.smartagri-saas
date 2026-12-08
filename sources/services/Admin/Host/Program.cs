@@ -32,7 +32,7 @@ builder.Services.AddMultiTenancy();
 builder.Services.AddModules(builder.Configuration, typeof(AdminDbContext).Assembly);
 builder.Services.AddAdminPersistence(builder.Configuration);
 builder.Services.AddObjectStorage(builder.Configuration);
-builder.UseSmartagriWolverine(ServiceName, typeof(Program).Assembly, typeof(AdminDbContext).Assembly);
+builder.Services.AddSmartagriMessaging(builder.Configuration, ServiceName);
 
 var app = builder.Build();
 

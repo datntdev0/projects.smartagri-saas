@@ -1,4 +1,6 @@
-﻿using OpenIddict.Validation.AspNetCore;
+﻿using JasperFx;
+using JasperFx.CodeGeneration;
+using OpenIddict.Validation.AspNetCore;
 using Smartagri.Trace.Domain.Persistence;
 using Smartagri.Trace.Domain.Traceability;
 using Smartagri.BuildingBlocks.Api;
@@ -7,6 +9,7 @@ using Smartagri.BuildingBlocks.Messaging;
 using Smartagri.BuildingBlocks.Modules;
 using Smartagri.BuildingBlocks.MultiTenancy;
 using Smartagri.BuildingBlocks.Storage;
+using Wolverine;
 
 const string ServiceName = "trace";
 
@@ -33,7 +36,20 @@ builder.Services.AddMultiTenancy();
 builder.Services.AddModules(builder.Configuration, typeof(TraceabilityModule).Assembly);
 builder.Services.AddTracePersistence(builder.Configuration);
 builder.Services.AddObjectStorage(builder.Configuration);
-builder.UseSmartagriWolverine(ServiceName, typeof(Program).Assembly, typeof(TraceabilityModule).Assembly);
+builder.Services.AddSmartagriMessaging(builder.Configuration, ServiceName);
+
+// Wolverine is used here only for event-sourced business logic (with Marten), not for messaging: integration events
+// go directly to RabbitMQ through IIntegrationEventPublisher. No transport, no outbox, no durable inbox, no message storage.
+builder.Host.UseWolverine(opts =>
+{
+    opts.ServiceName = ServiceName;
+    // Set explicitly so handler discovery scans this host, not the caller of UseWolverine.
+    opts.ApplicationAssembly = typeof(Program).Assembly;
+    opts.Discovery.IncludeAssembly(typeof(TraceabilityModule).Assembly);
+    // WolverineFx.RuntimeCompilation is intentionally not used: pre-generate handler code (`codegen write`) once handlers exist.
+    opts.CodeGeneration.TypeLoadMode = TypeLoadMode.Static;
+    opts.AutoBuildMessageStorageOnStartup = AutoCreate.None;
+});
 
 var app = builder.Build();
 

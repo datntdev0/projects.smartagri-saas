@@ -33,7 +33,7 @@ builder.Services.AddMultiTenancy();
 builder.Services.AddModules(builder.Configuration, typeof(InventoryModule).Assembly);
 builder.Services.AddCoopPersistence(builder.Configuration);
 builder.Services.AddObjectStorage(builder.Configuration);
-builder.UseSmartagriWolverine(ServiceName, typeof(Program).Assembly, typeof(InventoryModule).Assembly);
+builder.Services.AddSmartagriMessaging(builder.Configuration, ServiceName);
 
 var app = builder.Build();
 
