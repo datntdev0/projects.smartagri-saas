@@ -1,0 +1,28 @@
+<Project Sdk="Aspire.AppHost.Sdk/17.0.1">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Smartagri.AppHost</RootNamespace>
+    <AssemblyName>Smartagri.AppHost</AssemblyName>
+    <UserSecretsId>smartagri-apphost</UserSecretsId>
+    <!-- ASPIRE012: Aspire.AppHost.Sdk is deprecated but mandated by Directory.Packages.props (Aspire.Hosting.Dotnet is not centrally listed). -->
+    <NoWarn>$(NoWarn);ASPIRE012</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Docker" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Migrator/Smartagri.Migrator.csproj" />
+    <ProjectReference Include="../Identity/Smartagri.Identity.csproj" />
+    <ProjectReference Include="../Gateway/Smartagri.Gateway.csproj" />
+    <ProjectReference Include="../../services/Admin/Host/Smartagri.Admin.Host.csproj" />
+    <ProjectReference Include="../../services/Coop/Host/Smartagri.Coop.Host.csproj" />
+    <ProjectReference Include="../../services/Farm/Host/Smartagri.Farm.Host.csproj" />
+    <ProjectReference Include="../../services/Trace/Host/Smartagri.Trace.Host.csproj" />
+  </ItemGroup>
+
+</Project>
