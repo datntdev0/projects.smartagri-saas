@@ -1,0 +1,14 @@
+{
+  "name": "smartagri-saas",
+  "private": true,
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": "26.10.0",
+    "pnpm": "12.16.1"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter ./src/apps/** build",
+    "test:api": "pnpm --filter ./playwright exec playwright test --project=API",
+    "test:e2e": "pnpm --filter ./playwright exec playwright test --project=E2E"
+  }
+}

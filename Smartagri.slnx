@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Folder Name="/src/infra/" />
+    <Folder Name="/src/shared/" />
+    <Folder Name="/src/services/">
+      <Folder Name="/src/services/Admin/" />
+      <Folder Name="/src/services/Coop/" />
+      <Folder Name="/src/services/Farm/" />
+      <Folder Name="/src/services/Trace/" />
+    </Folder>
+  </Folder>
+</Solution>

@@ -1,0 +1,29 @@
+* text=auto eol=lf
+
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=lf
+
+# Binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.avif binary
+*.svg text
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.zip binary
+*.gz binary
+*.pfx binary
+
+# Generated lock files: do not diff/merge noisily
+packages.lock.json -diff linguist-generated=true
+pnpm-lock.yaml -diff linguist-generated=true
+pubspec.lock linguist-generated=true

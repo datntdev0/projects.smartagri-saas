@@ -1,0 +1,4 @@
+packages:
+  - src/apps/admin
+  - src/apps/trace
+  - playwright
