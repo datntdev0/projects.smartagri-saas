@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Smartagri.Coop.Domain</RootNamespace>
+    <AssemblyName>Smartagri.Coop.Domain</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Contracts/Smartagri.Coop.Contracts.csproj" />
+    <ProjectReference Include="../../../shared/BuildingBlocks/Smartagri.BuildingBlocks.csproj" />
+  </ItemGroup>
+
+</Project>

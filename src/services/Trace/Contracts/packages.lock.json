@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "NSwag.MSBuild": {
+        "type": "Direct",
+        "requested": "[14.8.0, )",
+        "resolved": "14.8.0",
+        "contentHash": "eJmqLFRtpkwDoQKBSQSZBfYSLO8rRwoumtULLox497KfgNjv7pIfLbK626XhK47OB9EzeZE2s3kAOe78dceVFA=="
+      }
+    }
+  }
+}

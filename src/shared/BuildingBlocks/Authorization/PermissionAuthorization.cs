@@ -1,7 +1,8 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Smartagri.BuildingBlocks.MultiTenancy;
 
@@ -65,14 +66,17 @@ public sealed class PermissionAuthorizationHandler(IPermissionResolver resolver,
 public static class PermissionAuthorizationExtensions
 {
     /// <summary>
-    /// Adds the dynamic permission policy provider and handler. The service must register an <see cref="IPermissionResolver"/>
-    /// and call <c>AddMultiTenancy()</c>.
+    /// Adds the dynamic permission policy provider and handler. Registers the fail-closed placeholder
+    /// <see cref="DenyAllPermissionResolver"/> with <c>TryAdd</c>; a real <see cref="IPermissionResolver"/> registered afterwards
+    /// replaces it. The service must also call <c>AddMultiTenancy()</c>.
     /// </summary>
     public static IServiceCollection AddPermissionAuthorization(this IServiceCollection services)
     {
         services.AddAuthorization();
         services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
         services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
+        services.TryAddSingleton<IPermissionResolver, DenyAllPermissionResolver>();
         return services;
     }
 }
+

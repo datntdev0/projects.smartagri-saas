@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Smartagri.Trace.Domain</RootNamespace>
+    <AssemblyName>Smartagri.Trace.Domain</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Contracts/Smartagri.Trace.Contracts.csproj" />
+    <ProjectReference Include="../../../shared/BuildingBlocks/Smartagri.BuildingBlocks.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Marten" />
+  </ItemGroup>
+
+</Project>

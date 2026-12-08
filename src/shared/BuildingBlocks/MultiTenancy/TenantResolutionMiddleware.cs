@@ -1,7 +1,9 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 using System.Security.Claims;
 
@@ -9,7 +11,9 @@ namespace Smartagri.BuildingBlocks.MultiTenancy;
 
 /// <summary>
 /// Resolves the tenant from the <c>X-Tenant-Id</c> header and verifies the authenticated user is an active member.
-/// Skips endpoints marked <see cref="IAllowAnonymous"/> or <see cref="TenantNotRequiredAttribute"/>.
+/// Applies only to API endpoints (MVC controller actions). Requests whose matched endpoint is not a controller action
+/// (health, OpenAPI, Scalar, unmatched routes) or that is marked <see cref="IAllowAnonymous"/> or
+/// <see cref="TenantNotRequiredAttribute"/> pass through. Must run after routing so endpoint metadata is available.
 /// </summary>
 public sealed class TenantResolutionMiddleware(RequestDelegate next)
 {
@@ -20,8 +24,9 @@ public sealed class TenantResolutionMiddleware(RequestDelegate next)
     public async Task InvokeAsync(HttpContext context, ITenantContext tenantContext)
     {
         var endpoint = context.GetEndpoint();
-        if (endpoint?.Metadata.GetMetadata<IAllowAnonymous>() is not null
-            || endpoint?.Metadata.GetMetadata<TenantNotRequiredAttribute>() is not null)
+        if (endpoint?.Metadata.GetMetadata<ControllerActionDescriptor>() is null
+            || endpoint.Metadata.GetMetadata<IAllowAnonymous>() is not null
+            || endpoint.Metadata.GetMetadata<TenantNotRequiredAttribute>() is not null)
         {
             await next(context);
             return;
@@ -79,15 +84,18 @@ public sealed class TenantResolutionMiddleware(RequestDelegate next)
 /// <summary>Registration helpers for tenant resolution.</summary>
 public static class TenantResolutionExtensions
 {
-    /// <summary>Registers the scoped <see cref="ITenantContext"/>. Does NOT register an <see cref="ITenantMembershipChecker"/>.</summary>
+    /// <summary>Registers the scoped <see cref="ITenantContext"/> and, with <c>TryAdd</c>, the fail-closed placeholder
+    /// <see cref="DenyAllTenantMembershipChecker"/>; a real <see cref="ITenantMembershipChecker"/> registered afterwards replaces it.</summary>
     public static IServiceCollection AddMultiTenancy(this IServiceCollection services)
     {
         services.AddScoped<TenantContext>();
         services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<TenantContext>());
+        services.TryAddSingleton<ITenantMembershipChecker, DenyAllTenantMembershipChecker>();
         return services;
     }
 
-    /// <summary>Adds <see cref="TenantResolutionMiddleware"/>; call after authentication and routing.</summary>
+    /// <summary>Adds <see cref="TenantResolutionMiddleware"/>; call after <c>UseAuthentication()</c>/<c>UseAuthorization()</c>; routing is applied implicitly by <c>WebApplication</c>.</summary>
     public static IApplicationBuilder UseTenantResolution(this IApplicationBuilder app)
         => app.UseMiddleware<TenantResolutionMiddleware>();
 }
+

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Smartagri.Coop.Contracts</RootNamespace>
+    <AssemblyName>Smartagri.Coop.Contracts</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NSwag.MSBuild" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- NSwag client generation from openapi/v1.json (written by the Host build). The generated client is committed. -->
+  <Target Name="GenerateCoopClient"
+          BeforeTargets="CoreCompile"
+          Condition="Exists('$(MSBuildProjectDirectory)/openapi/v1.json')"
+          Inputs="$(MSBuildProjectDirectory)/openapi/v1.json;$(MSBuildProjectDirectory)/nswag.json"
+          Outputs="$(MSBuildProjectDirectory)/Generated/CoopClient.cs">
+    <Exec Command="$(NSwagExe_Net100) run nswag.json" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
+</Project>

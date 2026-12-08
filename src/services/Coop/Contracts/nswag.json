@@ -1,0 +1,36 @@
+{
+  "runtime": "Net100",
+  "documentGenerator": {
+    "fromDocument": {
+      "json": "openapi/v1.json",
+      "output": null
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "clientBaseClass": null,
+      "configurationClass": null,
+      "generateClientClasses": true,
+      "generateClientInterfaces": true,
+      "injectHttpClient": true,
+      "disposeHttpClient": false,
+      "generateExceptionClasses": true,
+      "exceptionClass": "CoopApiException",
+      "useBaseUrl": false,
+      "generateBaseUrlProperty": false,
+      "className": "CoopClient",
+      "operationGenerationMode": "SingleClientFromOperationId",
+      "generateOptionalParameters": true,
+      "wrapResponses": false,
+      "generateDtoTypes": true,
+      "excludedTypeNames": ["ServiceInfoResponse"],
+      "additionalNamespaceUsages": ["Smartagri.Coop.Contracts.Info"],
+      "namespace": "Smartagri.Coop.Contracts.Client",
+      "classStyle": "Poco",
+      "jsonLibrary": "SystemTextJson",
+      "generateNullableReferenceTypes": true,
+      "generateOptionalPropertiesAsNullable": false,
+      "output": "Generated/CoopClient.cs"
+    }
+  }
+}

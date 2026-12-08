@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Smartagri.Trace.Contracts</RootNamespace>
+    <AssemblyName>Smartagri.Trace.Contracts</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NSwag.MSBuild">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!--
+    Regenerates Generated/TraceClient.cs from openapi/v1.json (written by the Host build). The generated file is committed.
+    Only runs when v1.json exists and is newer than the generated client.
+  -->
+  <Target Name="GenerateTraceClient"
+          BeforeTargets="CoreCompile"
+          Condition="Exists('$(MSBuildProjectDirectory)/openapi/v1.json')"
+          Inputs="$(MSBuildProjectDirectory)/openapi/v1.json;$(MSBuildProjectDirectory)/nswag.json"
+          Outputs="$(MSBuildProjectDirectory)/Generated/TraceClient.cs">
+    <Exec Command="$(NSwagExe_Net100) run nswag.json" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
+</Project>

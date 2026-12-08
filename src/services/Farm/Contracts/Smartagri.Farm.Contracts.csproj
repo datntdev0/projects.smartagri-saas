@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Smartagri.Farm.Contracts</RootNamespace>
+    <AssemblyName>Smartagri.Farm.Contracts</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NSwag.MSBuild" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Regenerates Generated/FarmClient.cs from openapi/v1.json (written by the Host build) when the document is newer. -->
+  <Target Name="GenerateFarmClient"
+          BeforeTargets="CoreCompile"
+          Condition="Exists('$(MSBuildProjectDirectory)/openapi/v1.json')"
+          Inputs="$(MSBuildProjectDirectory)/openapi/v1.json;$(MSBuildProjectDirectory)/nswag.json"
+          Outputs="$(MSBuildProjectDirectory)/Generated/FarmClient.cs">
+    <Exec Command="$(NSwagExe_Net100) run nswag.json" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
+</Project>

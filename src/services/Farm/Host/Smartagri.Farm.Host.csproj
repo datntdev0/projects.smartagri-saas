@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>Smartagri.Farm.Host</RootNamespace>
+    <AssemblyName>Smartagri.Farm.Host</AssemblyName>
+    <!-- AV0029/AV0030 recommend Asp.Versioning.OpenApi (not centrally managed); we use plain Microsoft.AspNetCore.OpenApi with document "v1". -->
+    <NoWarn>$(NoWarn);AV0029;AV0030</NoWarn>
+    <!-- Build-time OpenAPI export to Contracts/openapi/v1.json (consumed by the NSwag client generation in Contracts). -->
+    <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../Contracts/openapi</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name v1</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" PrivateAssets="all" />
+    <PackageReference Include="OpenIddict.Validation.AspNetCore" />
+    <PackageReference Include="OpenIddict.Validation.SystemNetHttp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\Smartagri.Farm.Domain.csproj" />
+    <ProjectReference Include="..\..\..\shared\ServiceDefaults\Smartagri.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\..\shared\BuildingBlocks\Smartagri.BuildingBlocks.csproj" />
+  </ItemGroup>
+
+</Project>

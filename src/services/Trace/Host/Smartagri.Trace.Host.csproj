@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>Smartagri.Trace.Host</RootNamespace>
+    <AssemblyName>Smartagri.Trace.Host</AssemblyName>
+    <!-- AV0029/AV0030 recommend Asp.Versioning.OpenApi (not centrally managed); we use plain Microsoft.AspNetCore.OpenApi. -->
+    <NoWarn>$(NoWarn);AV0029;AV0030</NoWarn>
+    <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../Contracts/openapi</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name v1</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Domain/Smartagri.Trace.Domain.csproj" />
+    <ProjectReference Include="../../../shared/ServiceDefaults/Smartagri.ServiceDefaults.csproj" />
+    <ProjectReference Include="../../../shared/BuildingBlocks/Smartagri.BuildingBlocks.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="OpenIddict.Validation.AspNetCore" />
+    <PackageReference Include="OpenIddict.Validation.SystemNetHttp" />
+  </ItemGroup>
+
+</Project>

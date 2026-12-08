@@ -6,8 +6,28 @@
     <Project Path="src/shared/ServiceDefaults/Smartagri.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/src/services/" />
-  <Folder Name="/src/services/Admin/" />
-  <Folder Name="/src/services/Coop/" />
-  <Folder Name="/src/services/Farm/" />
-  <Folder Name="/src/services/Trace/" />
+  <Folder Name="/src/services/Admin/">
+    <Project Path="src/services/Admin/Host/Smartagri.Admin.Host.csproj" />
+    <Project Path="src/services/Admin/Domain/Smartagri.Admin.Domain.csproj" />
+    <Project Path="src/services/Admin/Contracts/Smartagri.Admin.Contracts.csproj" />
+    <Project Path="src/services/Admin/Tests/Smartagri.Admin.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/Coop/">
+    <Project Path="src/services/Coop/Host/Smartagri.Coop.Host.csproj" />
+    <Project Path="src/services/Coop/Domain/Smartagri.Coop.Domain.csproj" />
+    <Project Path="src/services/Coop/Contracts/Smartagri.Coop.Contracts.csproj" />
+    <Project Path="src/services/Coop/Tests/Smartagri.Coop.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/Farm/">
+    <Project Path="src/services/Farm/Host/Smartagri.Farm.Host.csproj" />
+    <Project Path="src/services/Farm/Domain/Smartagri.Farm.Domain.csproj" />
+    <Project Path="src/services/Farm/Contracts/Smartagri.Farm.Contracts.csproj" />
+    <Project Path="src/services/Farm/Tests/Smartagri.Farm.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/Trace/">
+    <Project Path="src/services/Trace/Host/Smartagri.Trace.Host.csproj" />
+    <Project Path="src/services/Trace/Domain/Smartagri.Trace.Domain.csproj" />
+    <Project Path="src/services/Trace/Contracts/Smartagri.Trace.Contracts.csproj" />
+    <Project Path="src/services/Trace/Tests/Smartagri.Trace.Tests.csproj" />
+  </Folder>
 </Solution>

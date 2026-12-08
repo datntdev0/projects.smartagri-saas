@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Smartagri.Admin.Contracts</RootNamespace>
+    <AssemblyName>Smartagri.Admin.Contracts</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NSwag.MSBuild" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Regenerates the NSwag client from the OpenAPI document written by the Host build (committed output). -->
+  <Target Name="GenerateAdminClient"
+          BeforeTargets="CoreCompile"
+          Condition="Exists('$(MSBuildProjectDirectory)/openapi/v1.json')"
+          Inputs="openapi/v1.json;nswag.json"
+          Outputs="Generated/AdminClient.cs">
+    <Exec Command="$(NSwagExe_Net100) run nswag.json" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <ItemGroup>
+      <Compile Remove="Generated/AdminClient.cs" />
+      <Compile Include="Generated/AdminClient.cs" Condition="Exists('Generated/AdminClient.cs')" />
+    </ItemGroup>
+  </Target>
+
+</Project>

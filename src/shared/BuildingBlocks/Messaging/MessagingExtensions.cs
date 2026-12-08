@@ -1,3 +1,5 @@
+﻿using System.Reflection;
+using JasperFx.CodeGeneration;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,14 +21,33 @@ public static partial class MessagingExtensions
     /// </summary>
     /// <param name="builder">The web application builder.</param>
     /// <param name="serviceName">Wolverine service name.</param>
-    /// <param name="configure">Optional extra configuration (handler discovery, routing, listeners).</param>
+    /// <param name="applicationAssembly">
+    /// The calling host's assembly. It must be given explicitly: Wolverine would otherwise resolve the application assembly to
+    /// BuildingBlocks (the caller of <c>UseWolverine</c>) and discover <c>PermissionAuthorizationHandler</c> as a message handler.
+    /// </param>
+    /// <param name="handlerAssemblies">Additional (domain) assemblies scanned for message handlers.</param>
+    /// <param name="configure">Optional extra configuration (routing, listeners, ...), applied last.</param>
+    /// <remarks>
+    /// Code generation uses <see cref="TypeLoadMode.Static"/>: <c>WolverineFx.RuntimeCompilation</c> is intentionally not used,
+    /// so handler code must be pre-generated (<c>codegen write</c>) once handlers exist.
+    /// </remarks>
     public static WebApplicationBuilder UseSmartagriWolverine(
         this WebApplicationBuilder builder,
         string serviceName,
+        Assembly applicationAssembly,
+        Assembly[] handlerAssemblies,
         Action<WolverineOptions>? configure = null)
     {
         ArgumentNullException.ThrowIfNull(builder);
         ArgumentException.ThrowIfNullOrWhiteSpace(serviceName);
+        ArgumentNullException.ThrowIfNull(applicationAssembly);
+        ArgumentNullException.ThrowIfNull(handlerAssemblies);
+
+        var buildingBlocks = typeof(MessagingExtensions).Assembly;
+        if (applicationAssembly == buildingBlocks)
+        {
+            throw new ArgumentException("The application assembly must be the host assembly, not BuildingBlocks.", nameof(applicationAssembly));
+        }
 
         var connectionString = builder.Configuration.GetConnectionString(ConnectionName);
 
@@ -39,6 +60,13 @@ public static partial class MessagingExtensions
         builder.Host.UseWolverine(opts =>
         {
             opts.ServiceName = serviceName;
+            opts.ApplicationAssembly = applicationAssembly;
+            opts.CodeGeneration.TypeLoadMode = TypeLoadMode.Static;
+
+            foreach (var assembly in handlerAssemblies.Where(a => a != buildingBlocks && a != applicationAssembly).Distinct())
+            {
+                opts.Discovery.IncludeAssembly(assembly);
+            }
 
             // Intentionally no UseEntityFrameworkCoreWolverineManagedMigrations / PersistMessagesWith*:
             // no outbox, no durable inbox, no message storage. Nothing for Wolverine to auto-build in a database.
@@ -55,6 +83,14 @@ public static partial class MessagingExtensions
         return builder;
     }
 
+    /// <inheritdoc cref="UseSmartagriWolverine(WebApplicationBuilder, string, Assembly, Assembly[], Action{WolverineOptions}?)"/>
+    public static WebApplicationBuilder UseSmartagriWolverine(
+        this WebApplicationBuilder builder,
+        string serviceName,
+        Assembly applicationAssembly,
+        params Assembly[] handlerAssemblies)
+        => builder.UseSmartagriWolverine(serviceName, applicationAssembly, handlerAssemblies, configure: null);
+
     private sealed partial class MissingRabbitMqWarning(ILogger<MissingRabbitMqWarning> logger) : Microsoft.Extensions.Hosting.IHostedService
     {
         public Task StartAsync(CancellationToken cancellationToken)
@@ -69,3 +105,4 @@ public static partial class MessagingExtensions
         private static partial void LogMissing(ILogger logger);
     }
 }
+
