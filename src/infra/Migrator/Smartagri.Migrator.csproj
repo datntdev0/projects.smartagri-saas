@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Smartagri.Migrator</RootNamespace>
+    <AssemblyName>Smartagri.Migrator</AssemblyName>
+    <!-- Low-volume console logging: LoggerMessage source generation is not worth it here. -->
+    <NoWarn>$(NoWarn);CA1848;CA1873</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../services/Admin/Domain/Smartagri.Admin.Domain.csproj" />
+    <ProjectReference Include="../../services/Admin/Contracts/Smartagri.Admin.Contracts.csproj" />
+    <ProjectReference Include="../../services/Coop/Domain/Smartagri.Coop.Domain.csproj" />
+    <ProjectReference Include="../../services/Coop/Contracts/Smartagri.Coop.Contracts.csproj" />
+    <ProjectReference Include="../../services/Farm/Domain/Smartagri.Farm.Domain.csproj" />
+    <ProjectReference Include="../../services/Farm/Contracts/Smartagri.Farm.Contracts.csproj" />
+    <ProjectReference Include="../../services/Trace/Domain/Smartagri.Trace.Domain.csproj" />
+    <ProjectReference Include="../../services/Trace/Contracts/Smartagri.Trace.Contracts.csproj" />
+    <ProjectReference Include="../../shared/ServiceDefaults/Smartagri.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Marten" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="OpenIddict.EntityFrameworkCore" />
+  </ItemGroup>
+
+</Project>

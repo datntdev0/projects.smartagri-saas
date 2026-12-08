@@ -1,0 +1,28 @@
+@page
+@model Smartagri.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+<h1>Sign in</h1>
+
+@if (Model.DevSignInEnabled)
+{
+    <p class="banner">Development sign-in — user accounts not implemented yet</p>
+
+    <form method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <label asp-for="UserName">User name</label>
+        <input asp-for="UserName" autocomplete="username" autofocus />
+        <label asp-for="Password">Password</label>
+        <input asp-for="Password" autocomplete="current-password" />
+        @if (Model.Error is not null)
+        {
+            <p class="error">@Model.Error</p>
+        }
+        <button type="submit">Sign in</button>
+    </form>
+}
+else
+{
+    <p class="banner">Sign-in not available yet</p>
+}

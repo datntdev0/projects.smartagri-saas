@@ -1,6 +1,10 @@
 <Solution>
   <Folder Name="/src/" />
-  <Folder Name="/src/infra/" />
+  <Folder Name="/src/infra/">
+    <Project Path="src/infra/Gateway/Smartagri.Gateway.csproj" />
+    <Project Path="src/infra/Identity/Smartagri.Identity.csproj" />
+    <Project Path="src/infra/Migrator/Smartagri.Migrator.csproj" />
+  </Folder>
   <Folder Name="/src/shared/">
     <Project Path="src/shared/BuildingBlocks/Smartagri.BuildingBlocks.csproj" />
     <Project Path="src/shared/ServiceDefaults/Smartagri.ServiceDefaults.csproj" />
