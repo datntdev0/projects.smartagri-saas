@@ -12,7 +12,7 @@ namespace Smartagri.BuildingBlocks.Authorization;
 public interface IPermissionResolver
 {
     /// <summary>Returns the effective permission names of <paramref name="userId"/> within <paramref name="tenantId"/>.</summary>
-    Task<IReadOnlySet<string>> GetEffectivePermissionsAsync(Guid userId, Guid tenantId, CancellationToken cancellationToken);
+    Task<IReadOnlySet<string>> GetEffectivePermissionsAsync(Guid userId, int tenantId, CancellationToken cancellationToken);
 }
 
 /// <summary>Requirement that the user holds <see cref="Permission"/>.</summary>

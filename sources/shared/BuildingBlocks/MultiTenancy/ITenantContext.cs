@@ -4,7 +4,7 @@ namespace Smartagri.BuildingBlocks.MultiTenancy;
 public interface ITenantContext
 {
     /// <summary>The current tenant id, or <c>null</c> when no tenant has been resolved.</summary>
-    Guid? TenantId { get; }
+    int? TenantId { get; }
 
     /// <summary>Whether a tenant has been resolved for the current scope.</summary>
     bool IsResolved { get; }
@@ -14,11 +14,11 @@ public interface ITenantContext
 public sealed class TenantContext : ITenantContext
 {
     /// <inheritdoc />
-    public Guid? TenantId { get; private set; }
+    public int? TenantId { get; private set; }
 
     /// <inheritdoc />
     public bool IsResolved => TenantId.HasValue;
 
     /// <summary>Sets the current tenant (e.g. for background work or public endpoints resolving the tenant from a batch code).</summary>
-    public void SetTenant(Guid tenantId) => TenantId = tenantId;
+    public void SetTenant(int tenantId) => TenantId = tenantId;
 }

@@ -8,6 +8,6 @@
 public sealed class DenyAllTenantMembershipChecker : ITenantMembershipChecker
 {
     /// <inheritdoc />
-    public Task<bool> IsActiveMemberAsync(Guid userId, Guid tenantId, CancellationToken cancellationToken)
+    public Task<bool> IsActiveMemberAsync(Guid userId, int tenantId, CancellationToken cancellationToken)
         => Task.FromResult(false);
 }

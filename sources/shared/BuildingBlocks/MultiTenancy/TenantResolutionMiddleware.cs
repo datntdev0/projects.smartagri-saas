@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.DependencyInjection;
+using System.Globalization;
 using System.Security.Claims;
 
 namespace Smartagri.BuildingBlocks.MultiTenancy;
@@ -33,11 +34,11 @@ public sealed class TenantResolutionMiddleware(RequestDelegate next)
         }
 
         if (!context.Request.Headers.TryGetValue(HeaderName, out var header)
-            || !Guid.TryParse(header.ToString(), out var tenantId)
-            || tenantId == Guid.Empty)
+            || !int.TryParse(header.ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out var tenantId)
+            || tenantId <= 0)
         {
             await WriteProblemAsync(context, StatusCodes.Status400BadRequest, "Invalid tenant",
-                $"A valid GUID '{HeaderName}' header is required.");
+                $"A valid positive integer '{HeaderName}' header is required.");
             return;
         }
 

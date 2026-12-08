@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using RabbitMQ.Client;
 using Smartagri.BuildingBlocks.MultiTenancy;
@@ -35,7 +36,7 @@ internal sealed class RabbitMqIntegrationEventPublisher(
 
         if (tenantContext.TenantId is { } tenantId)
         {
-            properties.Headers = new Dictionary<string, object?> { [MessagingExtensions.TenantIdHeader] = tenantId.ToString() };
+            properties.Headers = new Dictionary<string, object?> { [MessagingExtensions.TenantIdHeader] = tenantId.ToString(CultureInfo.InvariantCulture) };
         }
 
         var body = JsonSerializer.SerializeToUtf8Bytes(integrationEvent, integrationEvent.GetType(), SerializerOptions);

@@ -4,5 +4,5 @@ namespace Smartagri.BuildingBlocks.MultiTenancy;
 public interface ITenantOwned
 {
     /// <summary>The owning tenant.</summary>
-    Guid TenantId { get; set; }
+    int TenantId { get; set; }
 }

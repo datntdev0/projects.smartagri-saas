@@ -1,4 +1,5 @@
 using System.Data.Common;
+using System.Globalization;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace Smartagri.BuildingBlocks.MultiTenancy;
@@ -32,7 +33,7 @@ public sealed class TenantSessionInterceptor(ITenantContext tenantContext) : DbC
         command.CommandText = Sql;
         var parameter = command.CreateParameter();
         parameter.ParameterName = "tenant";
-        parameter.Value = tenantContext.TenantId?.ToString() ?? string.Empty;
+        parameter.Value = tenantContext.TenantId?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
         command.Parameters.Add(parameter);
         return command;
     }

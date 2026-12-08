@@ -7,6 +7,6 @@
 public interface ITenantMembershipChecker
 {
     /// <summary>Returns <c>true</c> when <paramref name="userId"/> is an active member of <paramref name="tenantId"/>.</summary>
-    Task<bool> IsActiveMemberAsync(Guid userId, Guid tenantId, CancellationToken cancellationToken);
+    Task<bool> IsActiveMemberAsync(Guid userId, int tenantId, CancellationToken cancellationToken);
 }
 

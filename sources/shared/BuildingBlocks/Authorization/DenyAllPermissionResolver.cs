@@ -10,7 +10,7 @@ public sealed class DenyAllPermissionResolver : IPermissionResolver
     private static readonly IReadOnlySet<string> None = new HashSet<string>();
 
     /// <inheritdoc />
-    public Task<IReadOnlySet<string>> GetEffectivePermissionsAsync(Guid userId, Guid tenantId, CancellationToken cancellationToken)
+    public Task<IReadOnlySet<string>> GetEffectivePermissionsAsync(Guid userId, int tenantId, CancellationToken cancellationToken)
         => Task.FromResult(None);
 }
 

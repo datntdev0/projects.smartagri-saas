@@ -21,7 +21,7 @@ public abstract class TenantAwareDbContext(DbContextOptions options, ITenantCont
         typeof(TenantAwareDbContext).GetMethod(nameof(ApplyFilter), BindingFlags.Instance | BindingFlags.NonPublic)!;
 
     /// <summary>The tenant of the current scope, or <c>null</c> when none is resolved (the filter then matches no rows).</summary>
-    protected Guid? CurrentTenantId => tenantContext?.TenantId;
+    protected int? CurrentTenantId => tenantContext?.TenantId;
 
     /// <summary>Configures the model (schema, entity configurations). Called before the tenant query filters are applied.</summary>
     protected virtual void ConfigureModel(ModelBuilder modelBuilder)
