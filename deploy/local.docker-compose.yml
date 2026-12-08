@@ -67,7 +67,44 @@ services:
       retries: 10
       start_period: 10s
 
+  pgadmin:
+    image: dpage/pgadmin4:9.19.0
+    container_name: pgadmin
+    restart: unless-stopped
+    ports:
+      - "5050:80" # http://localhost:5050
+    environment:
+      # Desktop mode: no pgAdmin login and no master password (local development only).
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      # Desktop mode runs as this built-in user; servers.json is imported for it.
+      PGADMIN_DEFAULT_EMAIL: pgadmin4@pgadmin.org
+      PGADMIN_DEFAULT_PASSWORD: pgadmin
+      PGADMIN_SERVER_JSON_FILE: /pgadmin4/smartagri/servers.json
+      PGADMIN_REPLACE_SERVERS_ON_STARTUP: "True"
+    # libpq ignores a password file that others can read, and files mounted from
+    # Windows are world-readable, so copy it with 0600 before starting pgAdmin.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - cp /pgadmin4/smartagri/pgpass /var/lib/pgadmin/pgpass && chmod 600 /var/lib/pgadmin/pgpass && exec /entrypoint.sh
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+      # Mount the folder, not single files: Docker Desktop's file sharing (Mutagen)
+      # skips non-directory bind targets and re-prompts for access on every new file.
+      - ./pgadmin:/pgadmin4/smartagri:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/misc/ping || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
 volumes:
   postgres-data:
   rabbitmq-data:
   rustfs-data:
+  pgadmin-data:

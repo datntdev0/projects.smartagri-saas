@@ -1,0 +1,36 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "smartagri (owner)",
+      "Group": "Smartagri local",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "smartagri",
+      "Username": "smartagri_owner",
+      "PassFile": "/var/lib/pgadmin/pgpass",
+      "SSLMode": "disable",
+      "Comment": "Owner role used only by the Migrator: full access to the app_* schemas."
+    },
+    "2": {
+      "Name": "smartagri (app)",
+      "Group": "Smartagri local",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "smartagri",
+      "Username": "smartagri_app",
+      "PassFile": "/var/lib/pgadmin/pgpass",
+      "SSLMode": "disable",
+      "Comment": "Application role used by the services: subject to row-level security."
+    },
+    "3": {
+      "Name": "postgres (superuser)",
+      "Group": "Smartagri local",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "postgres",
+      "Username": "postgres",
+      "PassFile": "/var/lib/pgadmin/pgpass",
+      "SSLMode": "disable"
+    }
+  }
+}

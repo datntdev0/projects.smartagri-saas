@@ -1,0 +1,16 @@
+{
+    "files.exclude": {
+        "**/.dart_tool": true,
+        "**/.angular": true,
+        "**/.idea": true,
+        "**/.vs": true,
+        "**/playwright-report": true,
+        "**/node_modules": true,
+        "**/TestResults": true,
+        "**/test-results": true,
+        "**/bin": true,
+        "**/obj": true,
+        "**/dist": true,
+        "**/build": true
+    },
+}

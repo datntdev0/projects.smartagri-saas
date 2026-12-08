@@ -1,0 +1,3 @@
+postgres:5432:*:smartagri_owner:smartagri_owner
+postgres:5432:*:smartagri_app:smartagri_app
+postgres:5432:*:postgres:postgres
