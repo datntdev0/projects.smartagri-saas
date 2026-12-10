@@ -1,0 +1,86 @@
+/*
+ * Prototype frame: journey bar, stage, device frame, notes panel.
+ * This is review tooling, not part of the design: it uses its own neutral --proto-* colors.
+ * Only the device frame (.proto-device, which carries .wf-theme) shows the wireframe theme.
+ */
+.proto {
+  --proto-bg: #ffffff;
+  --proto-stage: #ececec;
+  --proto-border: #d9d9d9;
+  --proto-text: #262626;
+  --proto-muted: #737373;
+  --proto-hover: #f2f2f2;
+  --proto-active: #262626;
+  --proto-hotspot: #f97316;
+
+  display: flex; flex-direction: column; height: 100vh;
+  background: var(--proto-stage); color: var(--proto-text);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.proto, .proto *, .proto *::before, .proto *::after { box-sizing: border-box; }
+
+.proto-bar {
+  display: flex; align-items: center; gap: 12px; padding: 8px 16px;
+  background: var(--proto-bg); border-bottom: 1px solid var(--proto-border);
+}
+.proto-bar__title { display: flex; flex-direction: column; flex: 0 1 220px; min-width: 0; max-width: 220px; margin-right: 8px; }
+.proto-bar__name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proto-bar__meta { font-size: 12px; color: var(--proto-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.proto-steps { display: flex; gap: 4px; flex: 1; overflow-x: auto; padding: 2px; }
+.proto-step {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--proto-border);
+  background: var(--proto-bg); color: var(--proto-muted); font: inherit; font-size: 12px; cursor: pointer;
+}
+.proto-step__num {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--proto-hover); font-weight: 600;
+}
+.proto-step:hover { color: var(--proto-text); border-color: var(--proto-muted); }
+.proto-step.is-done { color: var(--proto-text); }
+.proto-step.is-current { background: var(--proto-active); border-color: var(--proto-active); color: #fff; }
+.proto-step.is-current .proto-step__num { background: rgb(255 255 255 / 0.2); }
+
+.proto-bar__tools { display: flex; gap: 2px; }
+.proto-tool {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px;
+  border: 0; border-radius: 6px; background: none; color: var(--proto-muted); font: inherit; cursor: pointer;
+}
+.proto-tool:hover { background: var(--proto-hover); color: var(--proto-text); }
+.proto-tool.is-active { background: var(--proto-hover); color: var(--proto-text); font-weight: 600; }
+.proto-tool--icon { width: 30px; padding: 0; justify-content: center; }
+
+.proto-body { flex: 1; display: flex; min-height: 0; }
+.proto-stage { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 24px; }
+.proto-device {
+  position: relative; border: 1px solid var(--proto-border); border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08); overflow: hidden; display: flex; flex-direction: column;
+}
+.proto-device--desktop { width: 100%; max-width: 1280px; height: 100%; min-height: 640px; }
+.proto-device--tablet { width: 820px; height: 1080px; flex-shrink: 0; }
+.proto-device--mobile { width: 390px; height: 800px; flex-shrink: 0; border-radius: 28px; border: 8px solid #1f1f1f; }
+.proto-screen { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.proto-screen > * { flex: 1; }
+
+.proto-notes {
+  width: 300px; flex-shrink: 0; overflow: auto; background: var(--proto-bg);
+  border-left: 1px solid var(--proto-border); padding: 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.proto-notes[hidden] { display: none; }
+.proto-notes__label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--proto-muted); font-weight: 600; }
+.proto-notes__title { font-size: 15px; font-weight: 600; }
+.proto-notes__text { white-space: pre-line; }
+.proto-notes code { font-family: ui-monospace, monospace; font-size: 12px; background: var(--proto-hover); padding: 1px 4px; border-radius: 4px; }
+
+/* Hotspots: outline every element the user can act on, in a tooling color that is not part of the theme. */
+.proto--hotspots .proto-device [data-hotspot] { outline: 2px dashed var(--proto-hotspot) !important; outline-offset: 2px; }
+.proto--hotspots .proto-device tr[data-hotspot] { outline-offset: -2px; }
+
+/* Overlays inside the device frame. */
+.proto-overlay {
+  position: absolute; inset: 0; background: rgb(15 23 42 / 0.4);
+  display: grid; place-items: center; padding: var(--wf-space-4); z-index: 20;
+}
+.proto-toasts { position: absolute; right: var(--wf-space-4); bottom: var(--wf-space-4); display: flex; flex-direction: column; gap: var(--wf-space-2); z-index: 30; }
+.proto-device--mobile .proto-toasts { left: var(--wf-space-4); }

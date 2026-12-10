@@ -1,0 +1,16 @@
+{
+  "name": "smartagri-saas-wireframe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build": "storybook build -o storybook-static --quiet",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@storybook/html-vite": "^11.0.3",
+    "storybook": "^11.0.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

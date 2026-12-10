@@ -1,0 +1,121 @@
+/*
+ * Design tokens of the wireframe components. Two themes share the same token names:
+ *   - Lo-fi (default): grayscale low-fidelity wireframe. Solid grey media blocks, dark buttons,
+ *     square corners, regular-weight headings, grey bands and a dark footer.
+ *   - White / blue: cleaner mid-fidelity look with a blue accent.
+ * Pick one with the "Theme" toolbar in Storybook (sets data-wf-theme on the preview <html>),
+ * or put data-wf-theme="blue" on any element around a .wf-theme.
+ * Everything is scoped to .wf-theme, so Storybook's own UI and docs pages are never affected.
+ */
+
+/* ---------- Lo-fi (default) ---------- */
+.wf-theme {
+  --wf-primary: #262626;
+  --wf-primary-hover: #000000;
+  --wf-primary-soft: #ebebeb;
+  --wf-primary-border: #a6a6a6;
+  --wf-on-primary: #ffffff;
+
+  --wf-bg: #ffffff;
+  --wf-surface: #f2f2f2;
+  --wf-surface-2: #e6e6e6;
+  --wf-border: #bfbfbf;
+  --wf-border-strong: #8c8c8c;
+
+  --wf-text: #1a1a1a;
+  --wf-text-muted: #595959;
+  --wf-text-subtle: #8c8c8c;
+
+  --wf-success: #2f6b3a;
+  --wf-success-soft: #eef2ee;
+  --wf-warning: #8a5a12;
+  --wf-warning-soft: #f5f0e8;
+  --wf-danger: #a32020;
+  --wf-danger-soft: #f6eded;
+  --wf-info: #262626;
+  --wf-info-soft: #f2f2f2;
+
+  /* Media blocks (images, maps, charts) and page bands */
+  --wf-media: #d9d9d9;
+  --wf-media-strong: #b3b3b3;
+  --wf-placeholder-pattern: none;
+  --wf-band: #e0e0e0;
+  --wf-announce-bg: #262626;
+  --wf-announce-text: #ffffff;
+  --wf-footer-bg: #595959;
+  --wf-footer-text: #ffffff;
+
+  --wf-heading-weight: 400;
+  --wf-strong-weight: 600;
+
+  --wf-radius-sm: 2px;
+  --wf-radius: 3px;
+  --wf-radius-lg: 4px;
+  --wf-shadow-sm: none;
+  --wf-shadow: none;
+  --wf-shadow-lg: 0 8px 24px rgb(0 0 0 / 0.18);
+
+  --wf-space-1: 4px;
+  --wf-space-2: 8px;
+  --wf-space-3: 12px;
+  --wf-space-4: 16px;
+  --wf-space-5: 24px;
+  --wf-space-6: 32px;
+
+  --wf-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --wf-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+  --wf-text-xs: 12px;
+  --wf-text-sm: 13px;
+  --wf-text-md: 14px;
+  --wf-text-lg: 16px;
+  --wf-text-xl: 22px;
+  --wf-text-2xl: 30px;
+}
+
+/* ---------- White / blue ---------- */
+[data-wf-theme="blue"] .wf-theme,
+.wf-theme[data-wf-theme="blue"] {
+  --wf-primary: #2563eb;
+  --wf-primary-hover: #1d4ed8;
+  --wf-primary-soft: #eff6ff;
+  --wf-primary-border: #bfdbfe;
+
+  --wf-surface: #f8fafc;
+  --wf-surface-2: #f1f5f9;
+  --wf-border: #e2e8f0;
+  --wf-border-strong: #cbd5e1;
+
+  --wf-text: #0f172a;
+  --wf-text-muted: #64748b;
+  --wf-text-subtle: #94a3b8;
+
+  --wf-success: #16a34a;
+  --wf-success-soft: #f0fdf4;
+  --wf-warning: #d97706;
+  --wf-warning-soft: #fffbeb;
+  --wf-danger: #dc2626;
+  --wf-danger-soft: #fef2f2;
+  --wf-info: #2563eb;
+  --wf-info-soft: #eff6ff;
+
+  --wf-media: #f1f5f9;
+  --wf-media-strong: #e2e8f0;
+  --wf-placeholder-pattern:
+    linear-gradient(to top right, transparent calc(50% - .5px), #e2e8f0 50%, transparent calc(50% + .5px)),
+    linear-gradient(to bottom right, transparent calc(50% - .5px), #e2e8f0 50%, transparent calc(50% + .5px));
+  --wf-band: #f8fafc;
+  --wf-announce-bg: #1d4ed8;
+  --wf-footer-bg: #0f172a;
+
+  --wf-heading-weight: 600;
+
+  --wf-radius-sm: 6px;
+  --wf-radius: 8px;
+  --wf-radius-lg: 12px;
+  --wf-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --wf-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 12px rgb(15 23 42 / 0.06);
+  --wf-shadow-lg: 0 12px 32px rgb(15 23 42 / 0.16);
+
+  --wf-text-xl: 20px;
+  --wf-text-2xl: 24px;
+}
