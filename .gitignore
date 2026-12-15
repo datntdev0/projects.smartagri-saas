@@ -50,6 +50,7 @@ sources/apps/farm/**/GeneratedPluginRegistrant.*
 # keep pubspec.lock
 
 # ---- Playwright ----
+.playwright-cli/
 playwright-report/
 test-results/
 blob-report/
@@ -80,3 +81,7 @@ Desktop.ini
 
 # ---- Explicitly tracked ----
 # packages.lock.json, pnpm-lock.yaml, pubspec.lock, Contracts/openapi/*.json and _docs/ must NOT be ignored
+
+# ---- Storybook ----
+storybook-static/
+*storybook.log
