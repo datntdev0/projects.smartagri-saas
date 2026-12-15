@@ -453,7 +453,7 @@ function iamGrantClientTag(g) {
 }
 
 function iamDeviceCell(s) {
-  return '<div class="row" style="gap:10px"><span class="icon-box">' + icon(s.device === "mobile" ? "message" : "monitor", 15) + '</span><div><div class="cell-main">' + esc(s.ua) + "</div>" + (s.current ? '<div class="cell-sub">' + badge(t("iam.s.current"), "brand", { plain: true }) + "</div>" : "") + "</div></div>";
+  return '<div class="row" style="gap:10px"><span class="icon-box">' + icon(s.device === "mobile" ? "mobile" : "monitor", 15) + '</span><div><div class="cell-main">' + esc(s.ua) + "</div>" + (s.current ? '<div class="cell-sub">' + badge(t("iam.s.current"), "brand", { plain: true }) + "</div>" : "") + "</div></div>";
 }
 
 function iamSessionRow(s, actName) {

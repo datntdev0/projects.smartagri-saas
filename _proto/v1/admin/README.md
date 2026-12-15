@@ -4,12 +4,12 @@ Clickable HTML/CSS/JS prototype of the Admin portal, built on [`../DESIGN.md`](.
 
 ## Run
 
-Open `index.html` in a browser, or serve the folder (needed for some browsers' `file://` restrictions):
+Open `index.html` in a browser, or serve the parent folder, because icons come from `../shared` (needed for some browsers' `file://` restrictions):
 
 ```bash
-cd _proto/v1/admin
+cd _proto/v1
 python -m http.server 8765
-# http://localhost:8765/#t-dashboard
+# http://localhost:8765/admin/#t-dashboard
 ```
 
 - Start page: `#sign-in` (sample accounts for each role) or `#t-dashboard`.
@@ -94,9 +94,11 @@ Dropdowns and date fields are custom popovers in the same layer as the action me
 ```
 index.html
 assets/css/   tokens.css (light/dark tokens) · base.css · layout.css · components.css
-assets/js/core/   i18n (vi/en/zh + locale formatting) · icons · ui helpers · pickers · charts · map · store · shell
+assets/js/core/   i18n (vi/en/zh + locale formatting) · ui helpers · pickers · charts · map · store · shell
 assets/js/data/   seed helpers · tenant-data (cooperative) · dossier-data (growing area dossier) · host-data (platform) · identity-data (IdP)
 assets/js/pages/  auth · idp · tenant-* · host-*
 ```
+
+Icons come from `../shared/icons`, the package shared with the field app; see its README to add one.
 
 Each page file registers its own translations (`i18nAdd`), routes (`route`) and actions (`regActs`); no build step, no external libraries.

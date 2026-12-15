@@ -54,10 +54,6 @@ function activityLabel(type) {
   return tx(SA.db.activityTypes[type]);
 }
 
-function activityIcon(type) {
-  return SA.db.activityTypes[type].icon;
-}
-
 function stageLabel(key) {
   return tx(SA.db.stageDefs[key]);
 }

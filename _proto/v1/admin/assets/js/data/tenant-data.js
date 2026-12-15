@@ -315,22 +315,22 @@ SA.db.services = [
 ];
 
 SA.db.activityTypes = {
-  fertilize: { icon: "sprout", vi: "Bón phân", en: "Fertilizing", zh: "施肥" },
-  spray: { icon: "spray", vi: "Phun thuốc BVTV", en: "Pesticide spraying", zh: "喷施农药" },
-  prune: { icon: "scissors", vi: "Tỉa cành", en: "Pruning", zh: "修枝" },
-  pollinate: { icon: "flower", vi: "Thụ phấn", en: "Pollination", zh: "授粉" },
-  irrigate: { icon: "droplet", vi: "Tưới nước", en: "Irrigation", zh: "灌溉" },
-  regulate: { icon: "flask", vi: "Xử lý ra hoa", en: "Flower induction", zh: "催花" },
-  weed: { icon: "leaf", vi: "Làm cỏ", en: "Weeding", zh: "除草" },
-  inspect: { icon: "search", vi: "Kiểm tra vườn", en: "Orchard inspection", zh: "巡园检查" },
-  foliar: { icon: "spray", vi: "Phun phân bón lá", en: "Foliar feeding", zh: "喷施叶面肥" },
-  lime: { icon: "layers", vi: "Bón vôi", en: "Liming", zh: "施石灰" },
-  thin: { icon: "scissors", vi: "Tỉa quả", en: "Fruit thinning", zh: "疏果" },
-  till: { icon: "sprout", vi: "Xới đất", en: "Soil loosening", zh: "松土" },
-  drain: { icon: "droplet", vi: "Xiết nước", en: "Water withholding", zh: "控水" },
-  residue: { icon: "trash", vi: "Thu gom tàn dư thực vật", en: "Plant residue collection", zh: "清理植物残体" },
-  packaging: { icon: "package", vi: "Thu gom vỏ thuốc BVTV", en: "Pesticide packaging collection", zh: "回收农药包装" },
-  harvest: { icon: "basket", vi: "Thu hoạch", en: "Harvest", zh: "采收" }
+  fertilize: { vi: "Bón phân", en: "Fertilizing", zh: "施肥" },
+  spray: { vi: "Phun thuốc BVTV", en: "Pesticide spraying", zh: "喷施农药" },
+  prune: { vi: "Tỉa cành", en: "Pruning", zh: "修枝" },
+  pollinate: { vi: "Thụ phấn", en: "Pollination", zh: "授粉" },
+  irrigate: { vi: "Tưới nước", en: "Irrigation", zh: "灌溉" },
+  regulate: { vi: "Xử lý ra hoa", en: "Flower induction", zh: "催花" },
+  weed: { vi: "Làm cỏ", en: "Weeding", zh: "除草" },
+  inspect: { vi: "Kiểm tra vườn", en: "Orchard inspection", zh: "巡园检查" },
+  foliar: { vi: "Phun phân bón lá", en: "Foliar feeding", zh: "喷施叶面肥" },
+  lime: { vi: "Bón vôi", en: "Liming", zh: "施石灰" },
+  thin: { vi: "Tỉa quả", en: "Fruit thinning", zh: "疏果" },
+  till: { vi: "Xới đất", en: "Soil loosening", zh: "松土" },
+  drain: { vi: "Xiết nước", en: "Water withholding", zh: "控水" },
+  residue: { vi: "Thu gom tàn dư thực vật", en: "Plant residue collection", zh: "清理植物残体" },
+  packaging: { vi: "Thu gom vỏ thuốc BVTV", en: "Pesticide packaging collection", zh: "回收农药包装" },
+  harvest: { vi: "Thu hoạch", en: "Harvest", zh: "采收" }
 };
 
 SA.db.flagDefs = {

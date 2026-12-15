@@ -75,7 +75,7 @@ SA.nav = {
     ] },
     { group: "g.members", items: [
       { id: "t-households", label: "nav.households", icon: "users", roles: ["admin", "officer", "accountant"] },
-      { id: "t-plots", label: "nav.plots", icon: "map", roles: ["admin", "officer"] },
+      { id: "t-plots", label: "nav.plots", icon: "orchard", roles: ["admin", "officer"] },
       { id: "t-contributions", label: "nav.contributions", icon: "coins", roles: ["admin", "accountant"] }
     ] },
     { group: "g.cultivation", items: [

@@ -211,7 +211,7 @@ function plotRow(p) {
 }
 
 function hhLogRow(l) {
-  return '<tr class="clickable" data-act="nav" data-arg="t-logs--' + l.id + '"><td>' + dateCell(l.at) + '</td><td><span class="row">' + icon(activityIcon(l.type), 15) + esc(activityLabel(l.type)) + "</span></td><td>" + esc(stageLabel(l.stage)) + "</td><td>" + stBadge(l.status) + " " + flagBadges(l.flags) + "</td></tr>";
+  return '<tr class="clickable" data-act="nav" data-arg="t-logs--' + l.id + '"><td>' + dateCell(l.at) + '</td><td><span class="row">' + icon(workGlyph(l.type), 15) + esc(activityLabel(l.type)) + "</span></td><td>" + esc(stageLabel(l.stage)) + "</td><td>" + stBadge(l.status) + " " + flagBadges(l.flags) + "</td></tr>";
 }
 
 function hhDebtRows(hh) {

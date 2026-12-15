@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-text="md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3d2a">
+  <title>Smartagri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem("sa.proto.farmer.v1") || "{}");
+      if (s.theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      if (s.textSize) document.documentElement.setAttribute("data-text", s.textSize);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=5">
+  <link rel="stylesheet" href="assets/css/base.css?v=5">
+  <link rel="stylesheet" href="assets/css/layout.css?v=5">
+  <link rel="stylesheet" href="assets/css/components.css?v=5">
+  <link rel="stylesheet" href="assets/css/screens.css?v=5">
+  <link rel="stylesheet" href="assets/css/field.css?v=5">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="overlay-root"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="../admin/assets/js/core/i18n.js?v=5"></script>
+  <script src="../shared/icons/glyphs.js?v=5"></script>
+  <script src="../shared/icons/icons.js?v=5"></script>
+  <script src="../admin/assets/js/core/ui.js?v=5"></script>
+  <script src="../admin/assets/js/core/pickers.js?v=5"></script>
+  <script src="../admin/assets/js/core/map.js?v=5"></script>
+  <script src="../admin/assets/js/core/store.js?v=5"></script>
+  <script src="../admin/assets/js/data/seed.js?v=5"></script>
+  <script src="../admin/assets/js/data/tenant-data.js?v=5"></script>
+
+  <script src="assets/js/core/art.js?v=5"></script>
+  <script src="assets/js/core/scroller.js?v=5"></script>
+  <script src="assets/js/core/kit.js?v=5"></script>
+  <script src="assets/js/core/shell.js?v=5"></script>
+  <script src="assets/js/data/farm-data.js?v=5"></script>
+  <script src="assets/js/data/farm-model.js?v=5"></script>
+  <script src="assets/js/data/field-data.js?v=5"></script>
+  <script src="assets/js/data/field-model.js?v=5"></script>
+  <script src="assets/js/pages/auth.js?v=5"></script>
+  <script src="assets/js/pages/home.js?v=5"></script>
+  <script src="assets/js/pages/logs.js?v=5"></script>
+  <script src="assets/js/pages/log-new.js?v=5"></script>
+  <script src="assets/js/pages/log-fix.js?v=5"></script>
+  <script src="assets/js/pages/gardens.js?v=5"></script>
+  <script src="assets/js/pages/harvest.js?v=5"></script>
+  <script src="assets/js/pages/plan.js?v=5"></script>
+  <script src="assets/js/pages/pests.js?v=5"></script>
+  <script src="assets/js/pages/field-home.js?v=5"></script>
+  <script src="assets/js/pages/traps.js?v=5"></script>
+  <script src="assets/js/pages/sites.js?v=5"></script>
+  <script src="assets/js/pages/inspections.js?v=5"></script>
+  <script src="assets/js/pages/support.js?v=5"></script>
+  <script src="assets/js/pages/coop.js?v=5"></script>
+  <script src="assets/js/pages/account.js?v=5"></script>
+  <script src="assets/js/app.js?v=5"></script>
+</body>
+</html>
