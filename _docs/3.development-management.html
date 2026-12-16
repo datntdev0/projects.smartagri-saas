@@ -1,0 +1,4271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smartagri · Development management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <script src="shared/theme.js"></script>
+  <link rel="stylesheet" href="shared/tokens.css">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="shared/docs.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span id="brand-mark"></span>
+      <b>Smartagri</b>
+      <span class="mute">·</span>
+      <span class="body">Project documentation</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="theme-toggle" class="btn btn-icon"></button>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <h1 id="doc-title"></h1>
+      <p id="doc-description"></p>
+    </div>
+    <nav id="tabs" class="tabs" aria-label="Sheets"></nav>
+    <div id="toolbar" class="toolbar"></div>
+    <div id="chips" class="toolbar"></div>
+    <section id="results" class="card"></section>
+  </main>
+  <script id="doc-data" type="application/json">
+{
+  "title": "Development management",
+  "description": "Platform capabilities and the milestone backlog, with scope and status per item.",
+  "sheets": [
+    {
+      "id": "capabilities",
+      "name": "0. Capabilities",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Capability ID",
+          "width": 11
+        },
+        {
+          "key": "boundary",
+          "kind": "tag",
+          "filter": "select",
+          "label": "Boundary",
+          "width": 13
+        },
+        {
+          "key": "name",
+          "kind": "title",
+          "label": "Capability Name",
+          "width": 32
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Capability Description",
+          "width": 100
+        }
+      ],
+      "rows": [
+        {
+          "id": "CAP-01",
+          "boundary": "Identity",
+          "name": "Identity Provider",
+          "description": "OpenID Connect provider (OpenIddict) with server-rendered sign-in/sign-out forms, global user accounts and credentials, account lockout, SSO and single sign-out for Admin portal and Farm app, authorization code + PKCE and client credentials flows, token validation in services."
+        },
+        {
+          "id": "CAP-02",
+          "boundary": "Identity",
+          "name": "Identity Management",
+          "description": "Self-service account management: forgot password, change password and profile, and account creation exposed to cooperative registration and user invitation; publishes account events."
+        },
+        {
+          "id": "CAP-03",
+          "boundary": "Tenancy",
+          "name": "Tenancy Management",
+          "description": "Cooperative (tenant) registration with first administrator, onboarding wizard, tenant settings (profile, legal info, logo, regional settings), user-to-tenant membership and tenant data isolation via X-Tenant-Id, EF Core query filters and PostgreSQL RLS."
+        },
+        {
+          "id": "CAP-04",
+          "boundary": "Permission",
+          "name": "Identity Access Control",
+          "description": "Permission catalog seeded from Contracts, roles, user/role grants, effective permission resolution (cached, invalidated by event) and permission-based endpoint policies in every service."
+        },
+        {
+          "id": "CAP-05",
+          "boundary": "Permission",
+          "name": "Identity Access Management",
+          "description": "User and role administration in a tenant: invite users, assign roles and permissions, default roles (administrator, accountant, technical officer, farmer)."
+        },
+        {
+          "id": "CAP-06",
+          "boundary": "Subscription",
+          "name": "Subscription Entitlement",
+          "description": "Subscription plans and plan entitlements enforced per tenant (features, limits), including a free plan for pilot tenants."
+        },
+        {
+          "id": "CAP-07",
+          "boundary": "Subscription",
+          "name": "Subscription Billing",
+          "description": "Billing records per tenant and platform administration screens for plans and subscriptions."
+        },
+        {
+          "id": "CAP-08",
+          "boundary": "Membership",
+          "name": "Member Registry",
+          "description": "Cooperative member profiles, farming households and household people, import from Excel; shared master data for Cultivation, Logbook, Trading and Accounting."
+        },
+        {
+          "id": "CAP-09",
+          "boundary": "Membership",
+          "name": "Land Plot Management",
+          "description": "Land plots and gardens per household with area, location, map boundary and crops."
+        },
+        {
+          "id": "CAP-10",
+          "boundary": "Membership",
+          "name": "Capital Contribution Management",
+          "description": "Capital contribution records and history per member; posts accounting vouchers."
+        },
+        {
+          "id": "CAP-11",
+          "boundary": "Cultivation",
+          "name": "Growing Area Code Management",
+          "description": "Registry of State-issued growing area codes (area, crops, boundaries, participating households and plots, validity period, documents) and code maintenance conditions with compliance status, expiry and renewal tracking."
+        },
+        {
+          "id": "CAP-12",
+          "boundary": "Cultivation",
+          "name": "Crop Season Management",
+          "description": "Crop seasons per growing area with growth stages, standard farming procedures and season lifecycle."
+        },
+        {
+          "id": "CAP-13",
+          "boundary": "Cultivation",
+          "name": "Harvest Management",
+          "description": "Yield estimates, actual harvest records from farming logs and harvest batches; publishes harvest events."
+        },
+        {
+          "id": "CAP-14",
+          "boundary": "Cultivation",
+          "name": "Crop Season Sales Tracking",
+          "description": "Links harvest batches to shipments sold in Trading; sold vs. remaining yield per crop season."
+        },
+        {
+          "id": "CAP-15",
+          "boundary": "Logbook",
+          "name": "Farm App Offline Sync",
+          "description": "Farm app shell (Flutter web build) with SSO sign-in, tenant selection, offline-first local storage, sync engine and conflict handling, simple UI for non-tech-savvy users."
+        },
+        {
+          "id": "CAP-16",
+          "boundary": "Logbook",
+          "name": "Farming Activity Logging",
+          "description": "Event-sourced farming activities with photos (presigned upload), GPS location, inputs used and pesticide pre-harvest interval checks against the approved list."
+        },
+        {
+          "id": "CAP-17",
+          "boundary": "Logbook",
+          "name": "Farming Log Supervision",
+          "description": "Cooperative reviews, approves or rejects farming logs, supervision views per growing area and household; publishes approved-log events."
+        },
+        {
+          "id": "CAP-18",
+          "boundary": "Logbook",
+          "name": "Farm Mobile App",
+          "description": "Native Android/iOS build of the Farm app with camera/GPS integration, background sync, push notifications and store release."
+        },
+        {
+          "id": "CAP-19",
+          "boundary": "Inventory",
+          "name": "Input Catalog Management",
+          "description": "Catalog of fertilizers, pesticides and seeds, approved pesticide list with pre-harvest intervals, API used by Logbook."
+        },
+        {
+          "id": "CAP-20",
+          "boundary": "Inventory",
+          "name": "Stock Management",
+          "description": "Warehouses, input receipts and issues, stock balances and stock cards; posts accounting vouchers."
+        },
+        {
+          "id": "CAP-21",
+          "boundary": "Inventory",
+          "name": "Input Credit Allocation",
+          "description": "Allocate or sell inputs on credit to members and track member input debt."
+        },
+        {
+          "id": "CAP-22",
+          "boundary": "Inventory",
+          "name": "Produce Inventory",
+          "description": "Stock of purchased produce, goods receipts from procurement and issues for sales."
+        },
+        {
+          "id": "CAP-23",
+          "boundary": "Trading",
+          "name": "Produce Procurement",
+          "description": "Purchase orders and receipts of produce from members linked to harvest batches, with offset of member input debt."
+        },
+        {
+          "id": "CAP-24",
+          "boundary": "Trading",
+          "name": "Produce Sales",
+          "description": "Partners and customers, offtake contracts, sales orders and shipments; publishes shipment-sold events."
+        },
+        {
+          "id": "CAP-25",
+          "boundary": "Trading",
+          "name": "Trade Debt Management",
+          "description": "Accounts receivable/payable, payments and debt reconciliation; posts accounting vouchers."
+        },
+        {
+          "id": "CAP-26",
+          "boundary": "Trading",
+          "name": "E-invoice Integration",
+          "description": "Anti-corruption layer to the e-invoice provider: invoice issuance, cancellation and status."
+        },
+        {
+          "id": "CAP-27",
+          "boundary": "Accounting",
+          "name": "Accounting Core",
+          "description": "Chart of accounts under the cooperative accounting regime, accounting periods, vouchers, posting, general and detailed ledgers, opening balances."
+        },
+        {
+          "id": "CAP-28",
+          "boundary": "Accounting",
+          "name": "Financial Reporting",
+          "description": "Financial statements and internal management reports with export to Excel/PDF."
+        },
+        {
+          "id": "CAP-29",
+          "boundary": "Accounting",
+          "name": "Tax Declaration",
+          "description": "Tax declaration forms, year-end tax finalization and period closing."
+        },
+        {
+          "id": "CAP-30",
+          "boundary": "Traceability",
+          "name": "Traceability Data Feed",
+          "description": "Marten event store and projections fed only by integration events (crop seasons, harvests, approved logs, tenant memberships, permissions, shipments), photo copy into the Trace bucket."
+        },
+        {
+          "id": "CAP-31",
+          "boundary": "Traceability",
+          "name": "Product Batch Management",
+          "description": "Product batches created from harvest batches, QR code generation and printing, batch management."
+        },
+        {
+          "id": "CAP-32",
+          "boundary": "Traceability",
+          "name": "Public Product Journey",
+          "description": "Public, anonymous product journey page by QR code (growing area, crop season, approved logs, distribution steps), rate-limited at the gateway."
+        },
+        {
+          "id": "CAP-33",
+          "boundary": "Traceability",
+          "name": "Ministry Traceability Sync",
+          "description": "Anti-corruption layer to the Ministry of Agriculture and Environment traceability system: sync of batch and origin data, retries and status tracking."
+        },
+        {
+          "id": "CAP-34",
+          "boundary": "Notification",
+          "name": "Notification Delivery",
+          "description": "Outbound messages over Zalo, SMS and email through provider ACLs, templates and delivery status (e.g. log review results, pre-harvest warnings, password reset)."
+        },
+        {
+          "id": "CAP-35",
+          "boundary": "Auditing",
+          "name": "Audit Log",
+          "description": "Audit log of business operations consumed from audit events of all services, with an audit log viewer."
+        },
+        {
+          "id": "CAP-36",
+          "boundary": "Dashboard",
+          "name": "Cooperative Dashboard",
+          "description": "Overview dashboard of area, crop seasons, yield and finances aggregated from all services."
+        }
+      ]
+    },
+    {
+      "id": "m1-foundation",
+      "name": "M1. Foundation",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E1.1",
+          "type": "Epic",
+          "capability": "-",
+          "title": "Solution scaffolding and local development",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "Repository structure, Smartagri.slnx, Directory props, BuildingBlocks, ServiceDefaults, Aspire AppHost, local Docker Compose, pnpm workspace."
+        },
+        {
+          "id": "E1.1.01",
+          "type": "Task",
+          "capability": "-",
+          "title": "Repository structure and root build configuration",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "Smartagri.slnx, Directory.Build.props, Directory.Packages.props (central NuGet versions), global.json, folder layout per architecture section 5."
+        },
+        {
+          "id": "E1.1.02",
+          "type": "Task",
+          "capability": "-",
+          "title": "BuildingBlocks shared library",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "Module registration by assembly scanning, multi-tenancy abstractions, permission authorization, API extensions, RabbitMQ publisher, S3 object storage abstraction."
+        },
+        {
+          "id": "E1.1.03",
+          "type": "Task",
+          "capability": "-",
+          "title": "ServiceDefaults shared library",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "OpenTelemetry, health checks and resilience defaults reused by every host."
+        },
+        {
+          "id": "E1.1.04",
+          "type": "Task",
+          "capability": "-",
+          "title": "Local infrastructure with Docker Compose",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "deploy/local.docker-compose.yml runs PostgreSQL, RabbitMQ and RustFS (plus pgAdmin) for local development."
+        },
+        {
+          "id": "E1.1.05",
+          "type": "Task",
+          "capability": "-",
+          "title": "Aspire AppHost orchestration",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "Smartagri.AppHost runs the migrator first, then idp, srv-*, gateway, app-admin, app-trace, app-farm."
+        },
+        {
+          "id": "E1.1.06",
+          "type": "Task",
+          "capability": "-",
+          "title": "Frontend scaffolds and pnpm workspace",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "Angular 22 Admin portal, React 19 Trace portal, Flutter Farm app (web build); pnpm workspace for admin, trace and playwright."
+        },
+        {
+          "id": "E1.2",
+          "type": "Epic",
+          "capability": "-",
+          "title": "Gateway, migrator and service skeletons",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "YARP gateway, Migrator, empty Host/Domain/Contracts/Tests per service, API versioning, Problem Details, OpenAPI + Scalar, NSwag, RabbitMQ publisher, Wolverine + Marten in Trace."
+        },
+        {
+          "id": "E1.2.01",
+          "type": "Task",
+          "capability": "-",
+          "title": "YARP API gateway",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "Single entry point routing /srv-\u003cname>/ to Admin, Coop, Farm and Trace."
+        },
+        {
+          "id": "E1.2.02",
+          "type": "Task",
+          "capability": "-",
+          "title": "Migrator console app",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "Applies EF Core migrations, Marten schema, app role grants, OpenIddict clients and permission catalog seed; the only component using the DB owner role."
+        },
+        {
+          "id": "E1.2.03",
+          "type": "Task",
+          "capability": "-",
+          "title": "Service skeletons for Admin, Coop, Farm and Trace",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "Host, Domain (one module per bounded context), Contracts and Tests projects; schema app_\u003cservice> per service."
+        },
+        {
+          "id": "E1.2.04",
+          "type": "Task",
+          "capability": "-",
+          "title": "API conventions",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "URL-segment API versioning, RFC 9457 Problem Details, OpenAPI document per service, Scalar UI only in Development."
+        },
+        {
+          "id": "E1.2.05",
+          "type": "Task",
+          "capability": "-",
+          "title": "OpenAPI export and NSwag client generation",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "OpenAPI exported at build time into Contracts/openapi/v1.json; NSwag typed client generated into Contracts reusing DTOs."
+        },
+        {
+          "id": "E1.2.06",
+          "type": "Task",
+          "capability": "-",
+          "title": "RabbitMQ integration event publisher",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "IIntegrationEventPublisher publishing to topic exchange smartagri.events, routing key = event type full name; no Wolverine, no outbox."
+        },
+        {
+          "id": "E1.2.07",
+          "type": "Task",
+          "capability": "-",
+          "title": "Wolverine + Marten setup in Trace",
+          "status": "Done",
+          "priority": "Highest",
+          "description": "Event store and projections in app_trace schema with Marten conjoined tenancy; Wolverine only for event-sourced logic."
+        },
+        {
+          "id": "E1.3",
+          "type": "Epic",
+          "capability": "-",
+          "title": "Test and delivery pipeline",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "xUnit + Moq, Playwright API and E2E projects, CI build and test, container images, Kubernetes deployment manifests."
+        },
+        {
+          "id": "E1.3.01",
+          "type": "Task",
+          "capability": "-",
+          "title": "Unit test projects per service",
+          "status": "Done",
+          "priority": "High",
+          "description": "xUnit + Moq test project per service; other services' clients and external systems mocked through interfaces."
+        },
+        {
+          "id": "E1.3.02",
+          "type": "Task",
+          "capability": "-",
+          "title": "Playwright API and E2E projects",
+          "status": "Done",
+          "priority": "High",
+          "description": "playwright.config.ts with API (through the gateway) and E2E (Admin, Trace, Farm web) projects."
+        },
+        {
+          "id": "E1.3.03",
+          "type": "Task",
+          "capability": "-",
+          "title": "CI build and test pipeline",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "On every push/PR: restore, build .NET solution and frontends, run unit tests and Playwright API tests against the Aspire environment; fail the build on test failure."
+        },
+        {
+          "id": "E1.3.04",
+          "type": "Task",
+          "capability": "-",
+          "title": "Container images",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Dockerfiles / container publish for srv-*, gateway, idp, migrator, app-admin, app-trace, app-farm (static web build); images pushed to the registry by CI."
+        },
+        {
+          "id": "E1.3.05",
+          "type": "Task",
+          "capability": "-",
+          "title": "Kubernetes deployment manifests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Manifests for services, apps, gateway, idp, RabbitMQ, RustFS and PostgreSQL; migrator runs as a Job before services start; configuration and secrets per environment."
+        },
+        {
+          "id": "E1.3.06",
+          "type": "Task",
+          "capability": "-",
+          "title": "Continuous deployment to Kubernetes",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "CI deploys the built images to the Kubernetes environment and runs a smoke test (health endpoints through the gateway)."
+        },
+        {
+          "id": "E1.4",
+          "type": "Epic",
+          "capability": "CAP-01",
+          "title": "Identity provider and SSO",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "OpenIddict IdP, sign-in forms, authorization code + PKCE, token validation in services, Admin portal sign-in."
+        },
+        {
+          "id": "E1.4.01",
+          "type": "Story",
+          "capability": "CAP-01",
+          "title": "Login page and sign-in",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Server-rendered sign-in page in Vietnamese and English, usable from 360 px wide, with anti-forgery protection. The user enters email or phone and password, checked against the user store. On success the user continues the authorization request or lands on the profile page."
+        },
+        {
+          "id": "E1.4.02",
+          "type": "Story",
+          "capability": "CAP-01",
+          "title": "Profile page after sign-in",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Page shown after a sign-in that did not start from a client app: display name, email, phone and preferred language of the account, with a sign-out button. Read-only in M1; editing the profile and changing the password come with E2.7."
+        },
+        {
+          "id": "E1.4.03",
+          "type": "Story",
+          "capability": "CAP-01",
+          "title": "Error page for failed sign-in",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "A failed sign-in stays on the login page with one generic message for wrong credentials, locked and disabled accounts. OIDC and other errors open /Account/Error, in Vietnamese and English, with a friendly message and a correlation id for support."
+        },
+        {
+          "id": "E1.4.04",
+          "type": "Story",
+          "capability": "CAP-01",
+          "title": "Account lockout",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Temporary lockout for 15 minutes after 5 consecutive failed sign-in attempts; a successful sign-in resets the counter; a locked account sees the same message as wrong credentials; the lockout revokes the user's refresh tokens and publishes a lock-out event."
+        },
+        {
+          "id": "E1.4.05",
+          "type": "Story",
+          "capability": "CAP-01",
+          "title": "Admin portal sign-in with SSO",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "The Angular Admin portal signs in through the IdP (authorization code + PKCE), attaches the access token to backend calls and refreshes it silently. The Admin portal and Farm app share one IdP session; signing out ends both the app session and the IdP session."
+        },
+        {
+          "id": "E1.4.06",
+          "type": "Task",
+          "capability": "CAP-01",
+          "title": "Identity data store and seed data",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "User accounts (unique email and phone, salted password hashes, password policy) through ASP.NET Core Identity, plus the OpenIddict stores and data protection keys, all in app_admin. The Migrator seeds clients, redirect URIs and scopes per environment, and development users for local and test only."
+        },
+        {
+          "id": "E1.4.07",
+          "type": "Task",
+          "capability": "CAP-01",
+          "title": "OpenIddict server setup",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "OpenIddict endpoints for discovery, authorization, token, userinfo, end-session and revocation. Authorization code + PKCE for the apps, client credentials for services. Access tokens last at most 15 minutes; refresh tokens rotate and are revoked on lock, disable or password change. Includes a Playwright PKCE helper."
+        },
+        {
+          "id": "E1.4.08",
+          "type": "Task",
+          "capability": "CAP-01",
+          "title": "Shared token validation in BuildingBlocks",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Move OpenIddict validation (issuer, audience, lifetime, signature) from each service Program.cs into one BuildingBlocks extension used by all services; the gateway forwards bearer tokens."
+        },
+        {
+          "id": "E1.4.09",
+          "type": "Task",
+          "capability": "CAP-01",
+          "title": "Account integration events",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Event contracts and publishing for account create, update, lock-out, disable and enable, after commit; a failed publish is logged and does not fail the operation. Used by the lockout story and later account stories, and consumed by the audit log (E2.6)."
+        },
+        {
+          "id": "E1.5",
+          "type": "Epic",
+          "capability": "CAP-03",
+          "title": "Multi-tenancy core",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Tenant and user-to-tenant membership, X-Tenant-Id middleware, cached membership check, EF Core query filters, PostgreSQL RLS policies and DB session tenant."
+        },
+        {
+          "id": "E1.5.01",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Select a cooperative after sign-in",
+          "description": "After signing in, a user sees the active cooperatives they belong to, with name, short name, logo and regional settings, and picks one. The Admin portal and Farm app send the choice as X-Tenant-Id on every request. Served by GET /me/tenants.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.5.02",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Tenant-scoped requests",
+          "description": "Every tenant-scoped request carries X-Tenant-Id. A missing or invalid header gets 400; an unknown or inactive tenant, or a user who is not an active member, gets 403. Service tokens work only on internal endpoints, and endpoints can opt out with TenantNotRequired.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.5.03",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Tenant data isolation",
+          "description": "A user can never read or change another tenant's data, even when an application filter is missing. Files are stored under tenant-prefixed object keys. Verified by unit tests and Playwright API tests with two tenants and RLS active.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.5.04",
+          "type": "Task",
+          "capability": "CAP-03",
+          "title": "Tenancy data model and seed",
+          "description": "Tenants (id, name, short name, tax code, active or suspended) and memberships (user, tenant, active or inactive, never deleted) in app_admin. The Migrator seeds two demo tenants with administrators, a farmer and a user in both, for local and test environments only.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.5.05",
+          "type": "Task",
+          "capability": "CAP-03",
+          "title": "Query filters and RLS foundation",
+          "description": "TenantAwareDbContext applies a tenant filter to every tenant-owned entity and stamps the tenant id on insert. PostgreSQL RLS policies cover every tenant-owned table, with the tenant set on each connection by an interceptor. Services use a role subject to RLS; only the Migrator uses the owner role.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.5.06",
+          "type": "Task",
+          "capability": "CAP-03",
+          "title": "Membership cache and tenant events",
+          "description": "Admin publishes tenant and membership events after commit. BuildingBlocks gets a RabbitMQ subscriber and a cached membership checker: local in Admin, internal endpoint in Coop and Farm. Entries expire after 5 minutes and are evicted by events. Replaces the deny-all stub.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.6",
+          "type": "Epic",
+          "capability": "CAP-04",
+          "title": "Permission-based authorization",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Permission catalog seeded from Contracts, roles, user/role grants, effective permission resolution (cached, invalidated by event), endpoint policies."
+        },
+        {
+          "id": "E1.6.01",
+          "type": "Story",
+          "capability": "CAP-04",
+          "title": "Permission-protected endpoints",
+          "description": "Every non-public endpoint declares its required permission and returns 403 with Problem Details when the user lacks it in the tenant. Public Trace endpoints, /me endpoints and internal endpoints opt out explicitly. Each service has one sample protected endpoint, covered by a Playwright API test.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.6.02",
+          "type": "Story",
+          "capability": "CAP-04",
+          "title": "Effective permissions of the current user",
+          "description": "A user's permissions in a tenant are the union of their roles and direct grants; the administrator role holds every tenant-level permission. The result is empty when the membership or tenant is inactive. The Admin portal reads it to show or hide menus; grants never cross tenants.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.6.03",
+          "type": "Story",
+          "capability": "CAP-04",
+          "title": "Permission changes take effect across services",
+          "description": "Changes to roles, grants, memberships or the catalog publish EffectivePermissionsChanged for the affected users. Coop and Farm resolve permissions from Admin through a cache these events evict, so changes apply within 5 seconds, and within 5 minutes at most if an event is lost.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.6.04",
+          "type": "Task",
+          "capability": "CAP-04",
+          "title": "Permission catalog and seed",
+          "description": "Each service declares permissions as constants named service.module.action, with display name, group and tenant or platform level. The Migrator seeds the global catalog into app_admin and removes dropped permissions together with their grants.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.6.05",
+          "type": "Task",
+          "capability": "CAP-04",
+          "title": "Roles and grants data model",
+          "description": "Tenant-owned roles with unique names, role permissions, role assignments and direct grants in app_admin, under RLS. Grants only add permissions, no deny. They belong to a membership: deactivating it suspends them without deleting, and reactivating restores them.",
+          "status": "Backlog",
+          "priority": "Highest"
+        },
+        {
+          "id": "E1.6.06",
+          "type": "Task",
+          "capability": "CAP-04",
+          "title": "Permission authorization in BuildingBlocks",
+          "description": "RequirePermission attribute, policy provider and handler, plus a permission resolver: local in Admin, cached remote in Coop and Farm. Unknown permission names fail at startup, and a service without a resolver denies everything. Tenant resolution must run before authorization.",
+          "status": "Backlog",
+          "priority": "Highest"
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    },
+    {
+      "id": "m2-onboarding",
+      "name": "M2. Onboarding",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E2.1",
+          "type": "Epic",
+          "capability": "CAP-03",
+          "title": "Cooperative registration and onboarding wizard",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Self-registration of a cooperative, first administrator account, step-by-step onboarding wizard."
+        },
+        {
+          "id": "E2.1.01",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Cooperative registration",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Admin portal form and anonymous endpoint: cooperative name, tax code, contact email and phone, plus the first administrator's details; a signed-in user registers with their existing account and gives only the cooperative's details."
+        },
+        {
+          "id": "E2.1.02",
+          "type": "Task",
+          "capability": "CAP-03",
+          "title": "Registration transaction",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Create the tenant, the administrator account (through the account service of E2.7, unless the user is signed in), the active membership, the default roles and the administrator role assignment in one database transaction; a failure leaves no partial tenant, user or membership."
+        },
+        {
+          "id": "E2.1.03",
+          "type": "Task",
+          "capability": "CAP-03",
+          "title": "Tax code uniqueness",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Tax code unique across tenants; a duplicate registration is rejected with a clear error code."
+        },
+        {
+          "id": "E2.1.04",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Onboarding status and progress",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Track onboarding as in progress, completed or dismissed with the last step, saved per tenant and returned by /me/tenants."
+        },
+        {
+          "id": "E2.1.05",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Onboarding wizard",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Step-by-step wizard for profile, legal information, regional settings and inviting staff; shown to users with the tenant-settings permission until completed or dismissed; steps can be skipped and resumed."
+        },
+        {
+          "id": "E2.1.06",
+          "type": "Task",
+          "capability": "CAP-03",
+          "title": "Registration and onboarding tests",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Unit tests for the registration transaction and uniqueness; Playwright API tests for registration and onboarding status."
+        },
+        {
+          "id": "E2.2",
+          "type": "Epic",
+          "capability": "CAP-03",
+          "title": "Tenant settings",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Cooperative profile, legal information, logo, regional settings, tenant configuration page."
+        },
+        {
+          "id": "E2.2.01",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Cooperative profile",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "View and update name, short name, address (province, district, ward, street), contact phone and email, website and description."
+        },
+        {
+          "id": "E2.2.02",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Legal information",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Maintain tax code (unique), business registration number and date, legal representative name and title, and accounting regime."
+        },
+        {
+          "id": "E2.2.03",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Cooperative logo",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Upload and replace the logo (PNG, JPEG or WebP, at most 1 MB) through a presigned upload to a tenant-prefixed key; shown in the portal, Farm app, printed documents and the public Trace page."
+        },
+        {
+          "id": "E2.2.04",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Regional settings",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Time zone (default Asia/Ho_Chi_Minh), language (vi, en), currency (default VND), date format and number format applied across the tenant."
+        },
+        {
+          "id": "E2.2.05",
+          "type": "Story",
+          "capability": "CAP-03",
+          "title": "Tenant configuration page",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "One Admin portal page for all settings, read with admin.tenancy.read and changed with admin.tenancy.manage; name, logo and regional settings also returned to every active member by /me/tenants."
+        },
+        {
+          "id": "E2.2.06",
+          "type": "Task",
+          "capability": "CAP-03",
+          "title": "Settings audit events and tests",
+          "status": "Backlog",
+          "priority": "Highest",
+          "description": "Publish audit events for settings changes (E2.6); API tests for read and update permissions."
+        },
+        {
+          "id": "E2.3",
+          "type": "Epic",
+          "capability": "CAP-05",
+          "title": "User and role administration",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Invite users, assign roles and permissions in a tenant, default roles (administrator, accountant, technical officer, farmer)."
+        },
+        {
+          "id": "E2.3.01",
+          "type": "Task",
+          "capability": "CAP-05",
+          "title": "Default roles seed",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Seed administrator, accountant, technical officer and farmer roles at registration with the permission sets defined in code; the administrator role always holds all tenant-level permissions and cannot be renamed, deleted or edited."
+        },
+        {
+          "id": "E2.3.02",
+          "type": "Story",
+          "capability": "CAP-05",
+          "title": "Custom roles",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Create, rename, change the permissions of and delete custom roles; a role still assigned to members or pending invitations cannot be deleted."
+        },
+        {
+          "id": "E2.3.03",
+          "type": "Story",
+          "capability": "CAP-05",
+          "title": "Permission matrix",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin portal view of roles and permissions grouped by service and module, editable in one place."
+        },
+        {
+          "id": "E2.3.04",
+          "type": "Story",
+          "capability": "CAP-05",
+          "title": "Invite users",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Invite a person by email or phone with a display name and initial roles; only the token hash is stored; email delivery, and a link returned to the administrator for phone invitations until Notification (E4.5)."
+        },
+        {
+          "id": "E2.3.05",
+          "type": "Story",
+          "capability": "CAP-05",
+          "title": "Invitation lifecycle and acceptance",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Pending, Accepted, Expired and Cancelled; 7-day expiry, resend with a new link, cancel; acceptance on the IdP creates the account if needed, the membership and role assignments in one transaction, then publishes membership and permission events."
+        },
+        {
+          "id": "E2.3.06",
+          "type": "Story",
+          "capability": "CAP-05",
+          "title": "Manage member access",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "List members with roles and direct grants, change them, deactivate and reactivate a member's access."
+        },
+        {
+          "id": "E2.3.07",
+          "type": "Task",
+          "capability": "CAP-05",
+          "title": "Last administrator protection",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Reject removing the administrator role from, or deactivating, the last active administrator (409, permission.last_administrator)."
+        },
+        {
+          "id": "E2.3.08",
+          "type": "Task",
+          "capability": "CAP-05",
+          "title": "Invitation flow tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Playwright E2E for invite, accept and role-based access; API tests for the invitation endpoints and cross-tenant isolation."
+        },
+        {
+          "id": "E2.4",
+          "type": "Epic",
+          "capability": "CAP-08",
+          "title": "Member and household profiles",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Cooperative members, farming households, household people, import from Excel."
+        },
+        {
+          "id": "E2.4.01",
+          "type": "Story",
+          "capability": "CAP-08",
+          "title": "Member and household data model",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Members, farming households and household people in app_admin with EF Core migration, tenant-owned and covered by query filters and RLS; admin.members permissions."
+        },
+        {
+          "id": "E2.4.02",
+          "type": "Story",
+          "capability": "CAP-08",
+          "title": "Member profiles",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin portal list, search, create, edit and detail screens for cooperative members."
+        },
+        {
+          "id": "E2.4.03",
+          "type": "Story",
+          "capability": "CAP-08",
+          "title": "Households and household people",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Manage each household's people and the contact used for the Farm app."
+        },
+        {
+          "id": "E2.4.04",
+          "type": "Story",
+          "capability": "CAP-08",
+          "title": "Import members and households from Excel",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Upload a template, validate rows, preview errors, then import members and households in one confirmed step."
+        },
+        {
+          "id": "E2.4.05",
+          "type": "Story",
+          "capability": "CAP-08",
+          "title": "Invite the household farmer to the Farm app",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "From a household, invite its farmer with the farmer role through the invitation flow of E2.3."
+        },
+        {
+          "id": "E2.4.06",
+          "type": "Task",
+          "capability": "CAP-08",
+          "title": "Membership integration events",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Publish member and household created and changed events for Cultivation, Trading and Accounting; publish audit events (E2.6)."
+        },
+        {
+          "id": "E2.4.07",
+          "type": "Task",
+          "capability": "CAP-08",
+          "title": "Membership tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests for import validation; Playwright API tests for member and household endpoints."
+        },
+        {
+          "id": "E2.5",
+          "type": "Epic",
+          "capability": "CAP-09",
+          "title": "Land plots and gardens",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Plots and gardens per household, area, location and map boundary, crops."
+        },
+        {
+          "id": "E2.5.01",
+          "type": "Story",
+          "capability": "CAP-09",
+          "title": "Plot and garden data model",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Plots and gardens per household with area and crops; a plot belongs to one household; EF Core migration in app_admin and admin.plots permissions."
+        },
+        {
+          "id": "E2.5.02",
+          "type": "Story",
+          "capability": "CAP-09",
+          "title": "Plot location and map boundary",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Record the GPS location and draw the boundary on a map; a plot without a location is allowed and shows as a gap later."
+        },
+        {
+          "id": "E2.5.03",
+          "type": "Story",
+          "capability": "CAP-09",
+          "title": "Plot screens",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin portal screens to list, create, edit and delete plots and gardens of a household."
+        },
+        {
+          "id": "E2.5.04",
+          "type": "Task",
+          "capability": "CAP-09",
+          "title": "Plot lookup API and events",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Plot lookup endpoints and created and changed events consumed by Farm to link plots to growing areas."
+        },
+        {
+          "id": "E2.5.05",
+          "type": "Task",
+          "capability": "CAP-09",
+          "title": "Plot tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests for area and location rules; Playwright API tests; E2E step of the M2 exit flow: add members and plots."
+        },
+        {
+          "id": "E2.6",
+          "type": "Epic",
+          "capability": "CAP-35",
+          "title": "Audit log",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Auditing context consuming audit events from all services, audit log viewer."
+        },
+        {
+          "id": "E2.6.01",
+          "type": "Task",
+          "capability": "CAP-35",
+          "title": "Audit event contract",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Shared audit event in Contracts: actor, tenant, action, target, before and after values, timestamp."
+        },
+        {
+          "id": "E2.6.02",
+          "type": "Task",
+          "capability": "CAP-35",
+          "title": "Audit event listener and store",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin consumes audit events from RabbitMQ and stores them in a tenant-isolated audit table in app_admin."
+        },
+        {
+          "id": "E2.6.03",
+          "type": "Story",
+          "capability": "CAP-35",
+          "title": "Audit log viewer",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin portal viewer with filters by date, actor, module and action and a before/after detail view, behind a read permission."
+        },
+        {
+          "id": "E2.6.04",
+          "type": "Task",
+          "capability": "CAP-35",
+          "title": "Instrument M2 operations",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Tenant settings, memberships, roles, grants, invitations, members, households and plots emit audit events."
+        },
+        {
+          "id": "E2.6.05",
+          "type": "Task",
+          "capability": "CAP-35",
+          "title": "Audit tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Playwright API tests proving M2 business operations appear in the audit log and a tenant sees only its own entries."
+        },
+        {
+          "id": "E2.7",
+          "type": "Epic",
+          "capability": "CAP-02",
+          "title": "Account self-service",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Forgot and reset password, change password, account creation service used by registration and invitations; must be done before E2.1 and E2.3."
+        },
+        {
+          "id": "E2.7.01",
+          "type": "Story",
+          "capability": "CAP-02",
+          "title": "Forgot and reset password",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Single-use reset link valid 30 minutes sent by email; the page answers the same whether or not the account exists; reset revokes refresh tokens and ends the IdP session."
+        },
+        {
+          "id": "E2.7.02",
+          "type": "Story",
+          "capability": "CAP-02",
+          "title": "Change password and profile",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Signed-in user changes password (current password required) and updates display name, preferred language, email and phone; email and phone stay unique."
+        },
+        {
+          "id": "E2.7.03",
+          "type": "Task",
+          "capability": "CAP-02",
+          "title": "Account creation service",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "IUserAccountService in Smartagri.Admin.Domain used by registration and invitation acceptance, so they create accounts inside their own transaction and never write credentials directly."
+        },
+        {
+          "id": "E2.7.04",
+          "type": "Task",
+          "capability": "CAP-02",
+          "title": "Rate limiting on account pages",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "10 requests per minute per IP on forgot-password, reset-password and invitation pages."
+        },
+        {
+          "id": "E2.7.05",
+          "type": "Task",
+          "capability": "CAP-02",
+          "title": "Account self-service tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests for token expiry and reuse; Playwright API and E2E tests for reset and change password."
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    },
+    {
+      "id": "m3-growing-areas",
+      "name": "M3. Growing Areas",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E3.1",
+          "type": "Epic",
+          "capability": "CAP-11",
+          "title": "Growing area code registry",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "State-issued codes: area, crops, boundaries, participating households and plots, validity period, documents."
+        },
+        {
+          "id": "E3.1.01",
+          "type": "Story",
+          "capability": "CAP-11",
+          "title": "Growing area data model",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Growing area with code (e.g. 82-PUC-SR0001-00714), name and address in Vietnamese and English, crop and varieties, total area, validity period and linked packing facility; schema app_farm with EF Core migration."
+        },
+        {
+          "id": "E3.1.02",
+          "type": "Story",
+          "capability": "CAP-11",
+          "title": "Growing area screens",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin portal list, search, create and edit screens for growing areas."
+        },
+        {
+          "id": "E3.1.03",
+          "type": "Story",
+          "capability": "CAP-11",
+          "title": "Participating households and plots",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Select households and plots from Membership and check the located ones on the map; a plot joins only one area, a plot without a location can still join, and the list can be edited when households join or leave."
+        },
+        {
+          "id": "E3.1.04",
+          "type": "Story",
+          "capability": "CAP-11",
+          "title": "Certificate and area photos",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Upload the code certificate and area photos (e.g. drone) to RustFS with presigned URLs and tenant-prefixed keys."
+        },
+        {
+          "id": "E3.1.05",
+          "type": "Task",
+          "capability": "CAP-11",
+          "title": "Membership client in Farm",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Farm reads households and plots through the Admin Contracts client (cached) and reacts to member and plot events."
+        },
+        {
+          "id": "E3.1.06",
+          "type": "Task",
+          "capability": "CAP-11",
+          "title": "Growing area integration events",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Publish growing area created and changed events for later consumers."
+        },
+        {
+          "id": "E3.1.07",
+          "type": "Task",
+          "capability": "CAP-11",
+          "title": "Registry tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests for the one-plot-one-area rule; Playwright API tests."
+        },
+        {
+          "id": "E3.2",
+          "type": "Epic",
+          "capability": "CAP-11",
+          "title": "Code maintenance conditions",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Condition checklist for each code, compliance status, expiry and renewal tracking."
+        },
+        {
+          "id": "E3.2.01",
+          "type": "Story",
+          "capability": "CAP-11",
+          "title": "Condition catalog",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Define the conditions required to maintain a growing area code as a reusable checklist."
+        },
+        {
+          "id": "E3.2.02",
+          "type": "Story",
+          "capability": "CAP-11",
+          "title": "Condition checklist per growing area",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Show each condition as met, unmet or expiring, with notes, evidence and a responsible person."
+        },
+        {
+          "id": "E3.2.03",
+          "type": "Task",
+          "capability": "CAP-11",
+          "title": "Compliance status calculation",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Aggregate the conditions into a compliance status per growing area, recalculated when a condition or date changes."
+        },
+        {
+          "id": "E3.2.04",
+          "type": "Story",
+          "capability": "CAP-11",
+          "title": "Expiry and renewal tracking",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Warn before the validity period ends, start a renewal, attach the new certificate and record the renewed validity period."
+        },
+        {
+          "id": "E3.2.05",
+          "type": "Story",
+          "capability": "CAP-11",
+          "title": "Expiring codes and unmet conditions overview",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin portal list of codes close to expiry or with unmet conditions, filterable by status."
+        },
+        {
+          "id": "E3.2.06",
+          "type": "Task",
+          "capability": "CAP-11",
+          "title": "Conditions tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests for the status rules and expiry windows; Playwright API tests."
+        },
+        {
+          "id": "E3.3",
+          "type": "Epic",
+          "capability": "CAP-12",
+          "title": "Crop season planning",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Crop seasons per growing area, growth stages, standard farming procedures, season lifecycle."
+        },
+        {
+          "id": "E3.3.01",
+          "type": "Story",
+          "capability": "CAP-12",
+          "title": "Crop season and lifecycle",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Crop season per growing area with crop, crop year, start and expected harvest dates, and a lifecycle of planned, active and closed."
+        },
+        {
+          "id": "E3.3.02",
+          "type": "Story",
+          "capability": "CAP-12",
+          "title": "Standard farming procedures",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Reusable procedure per crop that defines growth stages (e.g. recovery, flowering treatment, flowering, fruit development, harvest) with their typical durations."
+        },
+        {
+          "id": "E3.3.03",
+          "type": "Story",
+          "capability": "CAP-12",
+          "title": "Growth stages of a season",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Create the season's stages from a procedure and adjust their dates; stages must stay inside the season dates."
+        },
+        {
+          "id": "E3.3.04",
+          "type": "Story",
+          "capability": "CAP-12",
+          "title": "Crop season screens",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin portal list, create, edit and detail screens with a stage timeline."
+        },
+        {
+          "id": "E3.3.05",
+          "type": "Story",
+          "capability": "CAP-12",
+          "title": "Start a season",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Starting a season makes it available to the households of the area in the Farm app."
+        },
+        {
+          "id": "E3.3.06",
+          "type": "Task",
+          "capability": "CAP-12",
+          "title": "Crop season integration events",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Publish season created, started and closed events for Trace and Farm consumers."
+        },
+        {
+          "id": "E3.3.07",
+          "type": "Task",
+          "capability": "CAP-12",
+          "title": "Crop season tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests for lifecycle and stage rules; Playwright API tests; E2E: plan a season with stages for a growing area."
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    },
+    {
+      "id": "m4-farming-logbook",
+      "name": "M4. Farming Logbook",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E4.1",
+          "type": "Epic",
+          "capability": "CAP-19",
+          "title": "Input catalog and approved pesticide list",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Fertilizer, pesticide and seed catalog, approved pesticide list with pre-harvest intervals, API used by Logbook."
+        },
+        {
+          "id": "E4.1.01",
+          "type": "Story",
+          "capability": "CAP-19",
+          "title": "Input catalog",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Catalog of fertilizers, pesticides and seeds with unit and active ingredient; schema app_coop with EF Core migration."
+        },
+        {
+          "id": "E4.1.02",
+          "type": "Story",
+          "capability": "CAP-19",
+          "title": "Approved pesticide list",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Mark pesticides as approved with their active ingredient and pre-harvest interval in days."
+        },
+        {
+          "id": "E4.1.03",
+          "type": "Story",
+          "capability": "CAP-19",
+          "title": "Catalog screens",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin portal screens to list, create, edit and deactivate catalog items and manage the approved list."
+        },
+        {
+          "id": "E4.1.04",
+          "type": "Task",
+          "capability": "CAP-19",
+          "title": "Approved pesticide API for Logbook",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Query endpoint exposed in Coop Contracts and consumed by Farm through the NSwag client, cached and invalidated by an event."
+        },
+        {
+          "id": "E4.1.05",
+          "type": "Task",
+          "capability": "CAP-19",
+          "title": "Approved list import",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Import the approved pesticide list from an Excel file."
+        },
+        {
+          "id": "E4.1.06",
+          "type": "Task",
+          "capability": "CAP-19",
+          "title": "Catalog tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests for approval rules; Playwright API tests for catalog endpoints."
+        },
+        {
+          "id": "E4.2",
+          "type": "Epic",
+          "capability": "CAP-16",
+          "title": "Farming activity logging",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Event-sourced farming activities with photos, GPS location, inputs used, pre-harvest interval checks, idempotent sync API."
+        },
+        {
+          "id": "E4.2.01",
+          "type": "Task",
+          "capability": "CAP-16",
+          "title": "Farming activity event stream",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Model a farming activity as an event stream (recorded, corrected, approved, rejected) in the Logbook module."
+        },
+        {
+          "id": "E4.2.02",
+          "type": "Story",
+          "capability": "CAP-16",
+          "title": "Record a farming activity",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Activity type, garden, crop season and growth stage, date, pests targeted, inputs from the approved list and doses."
+        },
+        {
+          "id": "E4.2.03",
+          "type": "Story",
+          "capability": "CAP-16",
+          "title": "Photos and GPS evidence",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Photos uploaded with presigned URLs to tenant-prefixed keys; GPS location captured with the activity."
+        },
+        {
+          "id": "E4.2.04",
+          "type": "Task",
+          "capability": "CAP-16",
+          "title": "Pesticide checks and pre-harvest interval",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Flag a pesticide that is not on the approved list; compute the earliest safe harvest date per garden from the last application."
+        },
+        {
+          "id": "E4.2.05",
+          "type": "Task",
+          "capability": "CAP-16",
+          "title": "Idempotent sync API",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Client-generated ids so an offline client can submit and re-submit the same log, photos and corrections safely."
+        },
+        {
+          "id": "E4.2.06",
+          "type": "Task",
+          "capability": "CAP-16",
+          "title": "Garden status endpoint",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Return the garden's current season and stage, last pesticide application and earliest safe harvest date."
+        },
+        {
+          "id": "E4.2.07",
+          "type": "Task",
+          "capability": "CAP-16",
+          "title": "Logging API tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Playwright API tests: submit and re-submit activities with photos and GPS, and flag a non-approved pesticide."
+        },
+        {
+          "id": "E4.3",
+          "type": "Epic",
+          "capability": "CAP-17",
+          "title": "Log review and supervision",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Cooperative reviews, approves or rejects logs, supervision views per growing area and household, publishes approved-log events."
+        },
+        {
+          "id": "E4.3.01",
+          "type": "Story",
+          "capability": "CAP-17",
+          "title": "Review queue",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Admin portal queue of logs waiting for review, filtered by growing area, household or flagged logs."
+        },
+        {
+          "id": "E4.3.02",
+          "type": "Story",
+          "capability": "CAP-17",
+          "title": "Log review detail",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Show the activity, photos, GPS location, inputs and doses, with flagged items highlighted."
+        },
+        {
+          "id": "E4.3.03",
+          "type": "Story",
+          "capability": "CAP-17",
+          "title": "Approve or reject a log",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Approve, or reject with a reason; a rejected log goes back to the farmer and can be corrected and resubmitted."
+        },
+        {
+          "id": "E4.3.04",
+          "type": "Story",
+          "capability": "CAP-17",
+          "title": "Supervision views",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Per growing area and household, spot households with no recent logs or repeated flags."
+        },
+        {
+          "id": "E4.3.05",
+          "type": "Task",
+          "capability": "CAP-17",
+          "title": "Approved-log integration events",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Publish approved-log events (with photo references) consumed by Trace."
+        },
+        {
+          "id": "E4.3.06",
+          "type": "Task",
+          "capability": "CAP-17",
+          "title": "Review notification requests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Request a notification to the farmer when a log is approved or rejected (delivered by E4.5)."
+        },
+        {
+          "id": "E4.3.07",
+          "type": "Task",
+          "capability": "CAP-17",
+          "title": "Review tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests for review state transitions; Playwright API tests for approve, reject and resubmit."
+        },
+        {
+          "id": "E4.4",
+          "type": "Epic",
+          "capability": "CAP-13",
+          "title": "Harvest estimation and yield recording",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Yield estimates, actual harvest records from farming logs, harvest batches; publishes harvest events."
+        },
+        {
+          "id": "E4.4.01",
+          "type": "Story",
+          "capability": "CAP-13",
+          "title": "Yield estimates",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Enter the estimated yield per household for a crop season before harvest."
+        },
+        {
+          "id": "E4.4.02",
+          "type": "Story",
+          "capability": "CAP-13",
+          "title": "Harvest records",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Record harvests from farming logs: date, quantity, quality grade or rejected fruit and photos; flag a harvest inside a pre-harvest interval."
+        },
+        {
+          "id": "E4.4.03",
+          "type": "Story",
+          "capability": "CAP-13",
+          "title": "Harvest batches",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Group the harvest records received into harvest batches in the Admin portal and compare actual yield with the estimate."
+        },
+        {
+          "id": "E4.4.04",
+          "type": "Task",
+          "capability": "CAP-13",
+          "title": "Harvest integration events",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Publish harvest recorded and harvest batch created events for Trace and Trading."
+        },
+        {
+          "id": "E4.4.05",
+          "type": "Task",
+          "capability": "CAP-13",
+          "title": "Harvest tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests for pre-harvest flagging; Playwright API tests for estimates, records and batches."
+        },
+        {
+          "id": "E4.5",
+          "type": "Epic",
+          "capability": "CAP-34",
+          "title": "Notifications",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Notification context, Zalo/SMS/email ACLs, templates, delivery status; first use: log review results and pre-harvest warnings."
+        },
+        {
+          "id": "E4.5.01",
+          "type": "Task",
+          "capability": "CAP-34",
+          "title": "Notification request contract",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Event and API contract: recipient, template, channel preference and parameters; consumed by the Notification module in Admin."
+        },
+        {
+          "id": "E4.5.02",
+          "type": "Task",
+          "capability": "CAP-34",
+          "title": "Zalo, SMS and email provider ACLs",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "One interface per channel with an adapter per provider, configured per environment, so providers can be replaced."
+        },
+        {
+          "id": "E4.5.03",
+          "type": "Story",
+          "capability": "CAP-34",
+          "title": "Message templates",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Templates with placeholders in Vietnamese and English, managed by platform staff."
+        },
+        {
+          "id": "E4.5.04",
+          "type": "Story",
+          "capability": "CAP-34",
+          "title": "Delivery status tracking",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Track each message as queued, sent or failed with retries and a delivery log screen."
+        },
+        {
+          "id": "E4.5.05",
+          "type": "Story",
+          "capability": "CAP-34",
+          "title": "Log review and pre-harvest notifications",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Notify the farmer of log review results and warn about a pre-harvest interval before harvest."
+        },
+        {
+          "id": "E4.5.06",
+          "type": "Story",
+          "capability": "CAP-34",
+          "title": "Deliver reset links and invitations by phone",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Send forgot-password links and invitations to phone-only identifiers by SMS or Zalo (completes IDP-20 and PER-17)."
+        },
+        {
+          "id": "E4.5.07",
+          "type": "Task",
+          "capability": "CAP-34",
+          "title": "Notification tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit tests with mocked provider interfaces; Playwright API tests for request handling and status."
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    },
+    {
+      "id": "m5-mobile-app",
+      "name": "M5. Mobile App",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E5.1",
+          "type": "Epic",
+          "capability": "CAP-15",
+          "title": "Farm app foundation",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "App shell, SSO sign-in with the app-farm-mobile client (PKCE), secure token storage, tenant selection, offline-first local storage, sync engine and conflict handling, simple UI."
+        },
+        {
+          "id": "E5.1.01",
+          "type": "Task",
+          "capability": "CAP-15",
+          "title": "Android and iOS targets",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Add Android and iOS projects and per-environment configuration to the existing Flutter app."
+        },
+        {
+          "id": "E5.1.02",
+          "type": "Story",
+          "capability": "CAP-15",
+          "title": "SSO sign-in with PKCE",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Sign in through the system browser with the app-farm-mobile client (authorization code + PKCE) and sign out."
+        },
+        {
+          "id": "E5.1.03",
+          "type": "Task",
+          "capability": "CAP-15",
+          "title": "Secure token storage",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Store tokens in the Android Keystore and iOS Keychain; rotating refresh tokens with silent refresh."
+        },
+        {
+          "id": "E5.1.04",
+          "type": "Story",
+          "capability": "CAP-15",
+          "title": "Tenant selection",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "A user in several cooperatives picks one; the choice is sent as X-Tenant-Id."
+        },
+        {
+          "id": "E5.1.05",
+          "type": "Task",
+          "capability": "CAP-15",
+          "title": "Offline-first local storage",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Local database for crop seasons, gardens, approved pesticides and unsent logs, readable without a connection."
+        },
+        {
+          "id": "E5.1.06",
+          "type": "Task",
+          "capability": "CAP-15",
+          "title": "Sync engine and conflict handling",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Outbox queue with retry and backoff, idempotent submission and a defined conflict policy for corrected logs."
+        },
+        {
+          "id": "E5.1.07",
+          "type": "Story",
+          "capability": "CAP-15",
+          "title": "Simple UI for non-tech-savvy users",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Large touch targets, clear icons, short flows and Vietnamese and English text."
+        },
+        {
+          "id": "E5.1.08",
+          "type": "Task",
+          "capability": "CAP-15",
+          "title": "App foundation tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Unit and widget tests for sync and storage; E2E on the web build."
+        },
+        {
+          "id": "E5.2",
+          "type": "Epic",
+          "capability": "CAP-16",
+          "title": "Field logging and harvest recording",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Log farming activities offline with camera and GPS, inputs used, pre-harvest interval warnings, correct rejected logs, record harvests."
+        },
+        {
+          "id": "E5.2.01",
+          "type": "Story",
+          "capability": "CAP-16",
+          "title": "Log an activity offline",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Open a garden with the current season and stage preselected, pick the activity type and the inputs from the approved list with dose; saved locally when offline."
+        },
+        {
+          "id": "E5.2.02",
+          "type": "Story",
+          "capability": "CAP-16",
+          "title": "Camera photos and GPS capture",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Take photos with the device camera and capture GPS automatically."
+        },
+        {
+          "id": "E5.2.03",
+          "type": "Story",
+          "capability": "CAP-16",
+          "title": "Pre-harvest interval warnings",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Show the last pesticide application and the earliest safe harvest date on the garden and warn when inside the interval."
+        },
+        {
+          "id": "E5.2.04",
+          "type": "Story",
+          "capability": "CAP-16",
+          "title": "Correct a rejected log",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Open the rejected log with the reason, correct the details or add evidence, and resubmit."
+        },
+        {
+          "id": "E5.2.05",
+          "type": "Story",
+          "capability": "CAP-16",
+          "title": "Record a harvest",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Record date, quantity, quality grade or rejected fruit and photos; flagged when inside a pre-harvest interval."
+        },
+        {
+          "id": "E5.2.06",
+          "type": "Story",
+          "capability": "CAP-16",
+          "title": "Log history and status",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "List the farmer's logs as waiting for review, approved or rejected."
+        },
+        {
+          "id": "E5.2.07",
+          "type": "Task",
+          "capability": "CAP-16",
+          "title": "Field logging tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Offline and reconnect scenarios for logging, rejection and harvest, on the web build and on devices."
+        },
+        {
+          "id": "E5.3",
+          "type": "Epic",
+          "capability": "CAP-18",
+          "title": "Background sync and push notifications",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Background sync of queued logs and photos, push notification channel in Notification, device registration."
+        },
+        {
+          "id": "E5.3.01",
+          "type": "Task",
+          "capability": "CAP-18",
+          "title": "Background sync",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Sync queued logs and photos in the background with the OS schedulers, with resumable photo upload."
+        },
+        {
+          "id": "E5.3.02",
+          "type": "Task",
+          "capability": "CAP-18",
+          "title": "Device registration API",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Admin endpoints to register and remove a push token per user and device; removed on sign-out."
+        },
+        {
+          "id": "E5.3.03",
+          "type": "Task",
+          "capability": "CAP-18",
+          "title": "Push channel in Notification",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Push provider ACL (FCM and APNs) added as a channel of the Notification module."
+        },
+        {
+          "id": "E5.3.04",
+          "type": "Story",
+          "capability": "CAP-18",
+          "title": "Push for rejected logs and warnings",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Push notification for a rejected log or a pre-harvest warning that opens the log or garden."
+        },
+        {
+          "id": "E5.3.05",
+          "type": "Task",
+          "capability": "CAP-18",
+          "title": "Sync and push tests",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Tests for the sync queue and a push round trip on test devices."
+        },
+        {
+          "id": "E5.4",
+          "type": "Epic",
+          "capability": "CAP-18",
+          "title": "Store release",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "App signing, store listings, release pipeline, staged rollout."
+        },
+        {
+          "id": "E5.4.01",
+          "type": "Task",
+          "capability": "CAP-18",
+          "title": "App signing",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Android upload key and iOS certificates and provisioning profiles stored as CI secrets."
+        },
+        {
+          "id": "E5.4.02",
+          "type": "Task",
+          "capability": "CAP-18",
+          "title": "Store listings",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Google Play and App Store listings with text, screenshots and privacy policy in Vietnamese and English."
+        },
+        {
+          "id": "E5.4.03",
+          "type": "Task",
+          "capability": "CAP-18",
+          "title": "Release pipeline",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "CI builds signed Android and iOS artifacts and uploads them to internal testing and TestFlight."
+        },
+        {
+          "id": "E5.4.04",
+          "type": "Task",
+          "capability": "CAP-18",
+          "title": "Staged rollout and crash reporting",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Staged percentage rollout with crash and error monitoring."
+        },
+        {
+          "id": "E5.4.05",
+          "type": "Task",
+          "capability": "CAP-18",
+          "title": "Publish to the stores",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Submit for review and publish to Google Play and the App Store (M5 exit criterion)."
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    },
+    {
+      "id": "m6-traceability",
+      "name": "M6. Traceability",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E6.1",
+          "type": "Epic",
+          "capability": "CAP-30",
+          "title": "Traceability data feed",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Marten event store and projections, listeners for crop season, harvest, approved logs, tenant membership and permission events, photo copy into the Trace bucket."
+        },
+        {
+          "id": "E6.1.01",
+          "type": "Task",
+          "capability": "CAP-30",
+          "title": "Event listener infrastructure",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "RabbitMQ consumers in Trace with one queue per listener and idempotent handling of redelivered events."
+        },
+        {
+          "id": "E6.1.02",
+          "type": "Task",
+          "capability": "CAP-30",
+          "title": "Crop season and harvest listeners",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Build the batch origin from crop season and harvest events into Marten event streams."
+        },
+        {
+          "id": "E6.1.03",
+          "type": "Task",
+          "capability": "CAP-30",
+          "title": "Approved-log listener",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Record approved farming logs in the stream of their crop season."
+        },
+        {
+          "id": "E6.1.04",
+          "type": "Task",
+          "capability": "CAP-30",
+          "title": "Membership and permission listeners",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Keep Trace's own copy of tenant memberships and permissions so it never calls Admin."
+        },
+        {
+          "id": "E6.1.05",
+          "type": "Task",
+          "capability": "CAP-30",
+          "title": "Photo copy into the Trace bucket",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Copy published log photos from the Farm bucket into the Trace bucket under tenant-prefixed keys when the event is handled."
+        },
+        {
+          "id": "E6.1.06",
+          "type": "Task",
+          "capability": "CAP-30",
+          "title": "Product journey projections",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Projections that serve the journey read model."
+        },
+        {
+          "id": "E6.1.07",
+          "type": "Task",
+          "capability": "CAP-30",
+          "title": "No synchronous calls test",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Verify that Trace has no references or HTTP clients to other services and builds its data only from events."
+        },
+        {
+          "id": "E6.2",
+          "type": "Epic",
+          "capability": "CAP-31",
+          "title": "Product batches and QR codes",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Batch creation from harvest batches, QR code generation and printing, batch management."
+        },
+        {
+          "id": "E6.2.01",
+          "type": "Story",
+          "capability": "CAP-31",
+          "title": "Create a product batch",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Create product batches from harvest batches in the Admin portal, stored as an event stream in Trace."
+        },
+        {
+          "id": "E6.2.02",
+          "type": "Story",
+          "capability": "CAP-31",
+          "title": "QR code generation",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Generate a unique code and QR image per batch that points to its public page."
+        },
+        {
+          "id": "E6.2.03",
+          "type": "Story",
+          "capability": "CAP-31",
+          "title": "QR code printing",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Printable QR labels with the cooperative logo, exported as PDF."
+        },
+        {
+          "id": "E6.2.04",
+          "type": "Story",
+          "capability": "CAP-31",
+          "title": "Batch management",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "List, search, view and update product batches in the Admin portal."
+        },
+        {
+          "id": "E6.2.05",
+          "type": "Task",
+          "capability": "CAP-31",
+          "title": "Batch lookup by code",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Resolve the tenant and batch from the QR code for public requests."
+        },
+        {
+          "id": "E6.2.06",
+          "type": "Task",
+          "capability": "CAP-31",
+          "title": "Batch tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for batch rules; Playwright API tests."
+        },
+        {
+          "id": "E6.3",
+          "type": "Epic",
+          "capability": "CAP-32",
+          "title": "Public trace portal",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Public product journey page by QR code, anonymous endpoints, gateway rate limiting."
+        },
+        {
+          "id": "E6.3.01",
+          "type": "Task",
+          "capability": "CAP-32",
+          "title": "Trace portal shell",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "React 19 portal with routing by batch code, mobile-first layout and Vietnamese and English text."
+        },
+        {
+          "id": "E6.3.02",
+          "type": "Task",
+          "capability": "CAP-32",
+          "title": "Anonymous endpoints",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Public endpoints explicitly marked anonymous; the tenant is derived from the batch."
+        },
+        {
+          "id": "E6.3.03",
+          "type": "Task",
+          "capability": "CAP-32",
+          "title": "Gateway rate limiting",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Rate limit the public Trace routes at the YARP gateway."
+        },
+        {
+          "id": "E6.3.04",
+          "type": "Story",
+          "capability": "CAP-32",
+          "title": "Product journey page",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Show the cooperative, growing area and its code, crop season and harvest date."
+        },
+        {
+          "id": "E6.3.05",
+          "type": "Story",
+          "capability": "CAP-32",
+          "title": "Approved farming activities",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Show the approved farming activities with their photos on the page."
+        },
+        {
+          "id": "E6.3.06",
+          "type": "Task",
+          "capability": "CAP-32",
+          "title": "Public portal tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Playwright API tests for anonymous access and rate limiting; E2E for opening the page from a QR code."
+        },
+        {
+          "id": "E6.4",
+          "type": "Epic",
+          "capability": "CAP-33",
+          "title": "Ministry traceability synchronization",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "ACL to the Ministry of Agriculture and Environment system, sync of batch and origin data, retries and status tracking."
+        },
+        {
+          "id": "E6.4.01",
+          "type": "Task",
+          "capability": "CAP-33",
+          "title": "Ministry ACL interface and client",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Interface in Trace with an adapter to the ministry system; credentials and endpoints configured per environment."
+        },
+        {
+          "id": "E6.4.02",
+          "type": "Task",
+          "capability": "CAP-33",
+          "title": "Batch and origin data mapping",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Map batch and origin data to the ministry format."
+        },
+        {
+          "id": "E6.4.03",
+          "type": "Task",
+          "capability": "CAP-33",
+          "title": "Sync job with retries",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Queue batches for sync with backoff and a dead-letter state after repeated failures."
+        },
+        {
+          "id": "E6.4.04",
+          "type": "Story",
+          "capability": "CAP-33",
+          "title": "Sync status tracking",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Per batch status of pending, synced or failed with the ministry reference, shown in batch management."
+        },
+        {
+          "id": "E6.4.05",
+          "type": "Story",
+          "capability": "CAP-33",
+          "title": "Manual resync",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Resend a failed or changed batch from the Admin portal."
+        },
+        {
+          "id": "E6.4.06",
+          "type": "Task",
+          "capability": "CAP-33",
+          "title": "National reference on the public page",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Show the national traceability reference on the product journey page."
+        },
+        {
+          "id": "E6.4.07",
+          "type": "Task",
+          "capability": "CAP-33",
+          "title": "Ministry sync tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests with the ACL mocked; verify against the ministry test environment (M6 exit criterion)."
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    },
+    {
+      "id": "m7-trading",
+      "name": "M7. Trading",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E7.1",
+          "type": "Epic",
+          "capability": "CAP-23",
+          "title": "Produce procurement from members",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Purchase orders and receipts from members linked to harvest batches, purchase prices, member payments."
+        },
+        {
+          "id": "E7.1.01",
+          "type": "Task",
+          "capability": "CAP-23",
+          "title": "Trading module and schema",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Trading module in Coop with schema app_coop migration, tenant-owned entities and coop.trading permissions."
+        },
+        {
+          "id": "E7.1.02",
+          "type": "Story",
+          "capability": "CAP-23",
+          "title": "Purchase orders to members",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Create and track purchase orders for members' produce."
+        },
+        {
+          "id": "E7.1.03",
+          "type": "Story",
+          "capability": "CAP-23",
+          "title": "Purchase receipts from harvest batches",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Receive produce against a household's harvest batch with quantity and grade."
+        },
+        {
+          "id": "E7.1.04",
+          "type": "Story",
+          "capability": "CAP-23",
+          "title": "Purchase prices",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Price per product and grade applied to receipts."
+        },
+        {
+          "id": "E7.1.05",
+          "type": "Story",
+          "capability": "CAP-23",
+          "title": "Member payments",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Record payments to members for received produce."
+        },
+        {
+          "id": "E7.1.06",
+          "type": "Task",
+          "capability": "CAP-23",
+          "title": "Member and harvest lookups",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Coop reads members through the Admin client and harvest batches through the Farm client, cached."
+        },
+        {
+          "id": "E7.1.07",
+          "type": "Task",
+          "capability": "CAP-23",
+          "title": "Procurement tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for receipt and price calculation; Playwright API tests."
+        },
+        {
+          "id": "E7.2",
+          "type": "Epic",
+          "capability": "CAP-24",
+          "title": "Sales and offtake contracts",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Partners and customers, offtake contracts, sales orders and shipments; publishes shipment-sold events."
+        },
+        {
+          "id": "E7.2.01",
+          "type": "Story",
+          "capability": "CAP-24",
+          "title": "Partners and customers",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Master data for packing facilities, businesses and other buyers."
+        },
+        {
+          "id": "E7.2.02",
+          "type": "Story",
+          "capability": "CAP-24",
+          "title": "Offtake contracts",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Contract with product, quantity, price and validity period per partner."
+        },
+        {
+          "id": "E7.2.03",
+          "type": "Story",
+          "capability": "CAP-24",
+          "title": "Sales orders",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Sales orders created under an offtake contract."
+        },
+        {
+          "id": "E7.2.04",
+          "type": "Story",
+          "capability": "CAP-24",
+          "title": "Shipments",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Create a shipment choosing the batches to ship; batches purchased longest ago are listed first and batches held beyond the allowed holding time are highlighted."
+        },
+        {
+          "id": "E7.2.05",
+          "type": "Task",
+          "capability": "CAP-24",
+          "title": "Shipment-sold integration events",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Publish a shipment-sold event with its batches when a shipment is confirmed."
+        },
+        {
+          "id": "E7.2.06",
+          "type": "Task",
+          "capability": "CAP-24",
+          "title": "Sales tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for order and shipment rules; Playwright API tests."
+        },
+        {
+          "id": "E7.3",
+          "type": "Epic",
+          "capability": "CAP-25",
+          "title": "Receivables and payables",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Accounts receivable/payable, payments, debt reconciliation."
+        },
+        {
+          "id": "E7.3.01",
+          "type": "Story",
+          "capability": "CAP-25",
+          "title": "Receivables from sales",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Record a receivable for each confirmed shipment with due date."
+        },
+        {
+          "id": "E7.3.02",
+          "type": "Story",
+          "capability": "CAP-25",
+          "title": "Payables",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Record payables to members and suppliers with due dates."
+        },
+        {
+          "id": "E7.3.03",
+          "type": "Story",
+          "capability": "CAP-25",
+          "title": "Payments",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Record full and partial payments received and made against documents."
+        },
+        {
+          "id": "E7.3.04",
+          "type": "Story",
+          "capability": "CAP-25",
+          "title": "Debt reconciliation",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Match payments to receivables and payables and show a statement per partner and member."
+        },
+        {
+          "id": "E7.3.05",
+          "type": "Story",
+          "capability": "CAP-25",
+          "title": "Ageing view",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "List open balances by due date and overdue period."
+        },
+        {
+          "id": "E7.3.06",
+          "type": "Task",
+          "capability": "CAP-25",
+          "title": "Debt tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for partial payments and reconciliation; Playwright API tests."
+        },
+        {
+          "id": "E7.4",
+          "type": "Epic",
+          "capability": "CAP-26",
+          "title": "E-invoice integration",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "ACL to the e-invoice provider, invoice issuance, cancellation and status."
+        },
+        {
+          "id": "E7.4.01",
+          "type": "Task",
+          "capability": "CAP-26",
+          "title": "E-invoice provider ACL",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Interface in Coop with an adapter for the provider and its sandbox; credentials as secrets."
+        },
+        {
+          "id": "E7.4.02",
+          "type": "Story",
+          "capability": "CAP-26",
+          "title": "Issue an e-invoice",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Issue an e-invoice from a confirmed shipment."
+        },
+        {
+          "id": "E7.4.03",
+          "type": "Story",
+          "capability": "CAP-26",
+          "title": "Cancel an e-invoice",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Cancel an issued invoice through the provider."
+        },
+        {
+          "id": "E7.4.04",
+          "type": "Task",
+          "capability": "CAP-26",
+          "title": "Invoice status synchronization",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Track the provider's status for each invoice."
+        },
+        {
+          "id": "E7.4.05",
+          "type": "Task",
+          "capability": "CAP-26",
+          "title": "Retry and error handling",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Retry transient provider failures and surface errors without issuing duplicates."
+        },
+        {
+          "id": "E7.4.06",
+          "type": "Story",
+          "capability": "CAP-26",
+          "title": "Invoice status and download",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Show invoice status and download the invoice from the Admin portal."
+        },
+        {
+          "id": "E7.4.07",
+          "type": "Task",
+          "capability": "CAP-26",
+          "title": "E-invoice tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests with the provider ACL mocked; sandbox verification."
+        },
+        {
+          "id": "E7.5",
+          "type": "Epic",
+          "capability": "CAP-14",
+          "title": "Shipment tracking per crop season",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Links harvest batches to shipments sold in Trading; sold vs. remaining yield per season."
+        },
+        {
+          "id": "E7.5.01",
+          "type": "Task",
+          "capability": "CAP-14",
+          "title": "Shipment-sold listener in Farm",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Consume shipment-sold events and link shipped quantities to harvest batches."
+        },
+        {
+          "id": "E7.5.02",
+          "type": "Task",
+          "capability": "CAP-14",
+          "title": "Sold quantity per harvest batch",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Keep sold and remaining quantity for each harvest batch."
+        },
+        {
+          "id": "E7.5.03",
+          "type": "Story",
+          "capability": "CAP-14",
+          "title": "Sold vs. remaining yield per season",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Crop season screen comparing estimate, harvest, sold and remaining yield."
+        },
+        {
+          "id": "E7.5.04",
+          "type": "Story",
+          "capability": "CAP-14",
+          "title": "Shipments on the crop season",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "List the shipments sold on the crop season detail."
+        },
+        {
+          "id": "E7.5.05",
+          "type": "Task",
+          "capability": "CAP-14",
+          "title": "Shipment tracking tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for quantity rules; Playwright API tests."
+        },
+        {
+          "id": "E7.6",
+          "type": "Epic",
+          "capability": "CAP-32",
+          "title": "Sales in the product journey",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Consumes shipment-sold events, adds distribution steps to the journey and the ministry sync."
+        },
+        {
+          "id": "E7.6.01",
+          "type": "Task",
+          "capability": "CAP-32",
+          "title": "Shipment-sold listener in Trace",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Add distribution steps to the batch's event stream."
+        },
+        {
+          "id": "E7.6.02",
+          "type": "Story",
+          "capability": "CAP-32",
+          "title": "Distribution steps on the public page",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Show where the batch was shipped on the product journey page."
+        },
+        {
+          "id": "E7.6.03",
+          "type": "Task",
+          "capability": "CAP-32",
+          "title": "Distribution data in ministry sync",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Include distribution data in the ministry synchronization."
+        },
+        {
+          "id": "E7.6.04",
+          "type": "Task",
+          "capability": "CAP-32",
+          "title": "Journey tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "E2E: a batch bought from a member and sold shows its crop season and distribution on the public page (M7 exit criterion)."
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    },
+    {
+      "id": "m8-inventory",
+      "name": "M8. Inventory",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E8.1",
+          "type": "Epic",
+          "capability": "CAP-20",
+          "title": "Warehouse and stock",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Warehouses, input receipts and issues, stock balances and stock cards."
+        },
+        {
+          "id": "E8.1.01",
+          "type": "Story",
+          "capability": "CAP-20",
+          "title": "Warehouses",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Create and manage the cooperative's warehouses."
+        },
+        {
+          "id": "E8.1.02",
+          "type": "Story",
+          "capability": "CAP-20",
+          "title": "Input receipts",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Receive inputs into a warehouse with lots and expiry dates for pesticides."
+        },
+        {
+          "id": "E8.1.03",
+          "type": "Story",
+          "capability": "CAP-20",
+          "title": "Input issues",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Issue inputs from a warehouse, pesticides from the lot that expires first and only approved pesticides."
+        },
+        {
+          "id": "E8.1.04",
+          "type": "Task",
+          "capability": "CAP-20",
+          "title": "Stock balances",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Balance per warehouse, input and lot, updated in the same transaction as each movement."
+        },
+        {
+          "id": "E8.1.05",
+          "type": "Story",
+          "capability": "CAP-20",
+          "title": "Stock cards",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Movement history per input and warehouse."
+        },
+        {
+          "id": "E8.1.06",
+          "type": "Task",
+          "capability": "CAP-20",
+          "title": "Stock integrity",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Reject movements that would make stock negative."
+        },
+        {
+          "id": "E8.1.07",
+          "type": "Task",
+          "capability": "CAP-20",
+          "title": "Stock tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for balances and lot selection; Playwright API tests."
+        },
+        {
+          "id": "E8.2",
+          "type": "Epic",
+          "capability": "CAP-21",
+          "title": "Input allocation and credit to members",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Allocate or sell inputs on credit to members, member input debt."
+        },
+        {
+          "id": "E8.2.01",
+          "type": "Story",
+          "capability": "CAP-21",
+          "title": "Allocate inputs to a household",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Issue inputs to a household as an allocation."
+        },
+        {
+          "id": "E8.2.02",
+          "type": "Story",
+          "capability": "CAP-21",
+          "title": "Credit sale of inputs",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Sell inputs on credit with price and terms."
+        },
+        {
+          "id": "E8.2.03",
+          "type": "Task",
+          "capability": "CAP-21",
+          "title": "Member input debt ledger",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Increase the member's input debt in the same transaction as the issue."
+        },
+        {
+          "id": "E8.2.04",
+          "type": "Story",
+          "capability": "CAP-21",
+          "title": "Member debt view",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Balance and history of each member's input debt."
+        },
+        {
+          "id": "E8.2.05",
+          "type": "Task",
+          "capability": "CAP-21",
+          "title": "Approved pesticide check on issue",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Block an issue of a pesticide that is not approved."
+        },
+        {
+          "id": "E8.2.06",
+          "type": "Task",
+          "capability": "CAP-21",
+          "title": "Allocation tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for debt calculation; Playwright API tests."
+        },
+        {
+          "id": "E8.3",
+          "type": "Epic",
+          "capability": "CAP-22",
+          "title": "Produce inventory",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Stock of purchased produce, goods receipts from procurement (E7.1) and issues for sales (E7.2)."
+        },
+        {
+          "id": "E8.3.01",
+          "type": "Story",
+          "capability": "CAP-22",
+          "title": "Produce stock and warehouses",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Warehouses and stock items for purchased produce."
+        },
+        {
+          "id": "E8.3.02",
+          "type": "Task",
+          "capability": "CAP-22",
+          "title": "Goods receipt from procurement",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "A purchase receipt (E7.1) creates a goods receipt into produce stock."
+        },
+        {
+          "id": "E8.3.03",
+          "type": "Task",
+          "capability": "CAP-22",
+          "title": "Goods issue for sales",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "A confirmed shipment (E7.2) issues the shipped batches from produce stock."
+        },
+        {
+          "id": "E8.3.04",
+          "type": "Story",
+          "capability": "CAP-22",
+          "title": "Produce stock balances and cards",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Balances and movement history per batch, with the holding time."
+        },
+        {
+          "id": "E8.3.05",
+          "type": "Task",
+          "capability": "CAP-22",
+          "title": "Produce inventory tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for receipt and issue; Playwright API tests (M8 exit criterion)."
+        },
+        {
+          "id": "E8.4",
+          "type": "Epic",
+          "capability": "CAP-23",
+          "title": "Member debt offset on procurement",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Offset of member input debt (E8.2) against the amount payable to the member when produce is purchased."
+        },
+        {
+          "id": "E8.4.01",
+          "type": "Story",
+          "capability": "CAP-23",
+          "title": "Member debt on the purchase receipt",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Show the member's input debt on the purchase receipt."
+        },
+        {
+          "id": "E8.4.02",
+          "type": "Story",
+          "capability": "CAP-23",
+          "title": "Debt offset and net payable",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Choose the amount to offset and show the net amount payable to the member."
+        },
+        {
+          "id": "E8.4.03",
+          "type": "Task",
+          "capability": "CAP-23",
+          "title": "Offset transaction",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Reduce the member's debt and the payable together with the receipt in one transaction."
+        },
+        {
+          "id": "E8.4.04",
+          "type": "Task",
+          "capability": "CAP-23",
+          "title": "Offset tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for the offset rules; Playwright API tests."
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    },
+    {
+      "id": "m9-accounting",
+      "name": "M9. Accounting",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E9.1",
+          "type": "Epic",
+          "capability": "CAP-27",
+          "title": "Accounting core",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Chart of accounts under the cooperative accounting regime, accounting periods, vouchers, posting, general and detailed ledgers, opening balances."
+        },
+        {
+          "id": "E9.1.01",
+          "type": "Story",
+          "capability": "CAP-27",
+          "title": "Chart of accounts",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Chart of accounts template for the cooperative accounting regime, customizable per tenant."
+        },
+        {
+          "id": "E9.1.02",
+          "type": "Story",
+          "capability": "CAP-27",
+          "title": "Accounting periods",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Open accounting periods by month, quarter and year."
+        },
+        {
+          "id": "E9.1.03",
+          "type": "Story",
+          "capability": "CAP-27",
+          "title": "Vouchers",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Enter vouchers manually with lines, as draft or posted."
+        },
+        {
+          "id": "E9.1.04",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Posting engine",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Validate that debits equal credits and keep posted vouchers immutable (corrected by reversal)."
+        },
+        {
+          "id": "E9.1.05",
+          "type": "Story",
+          "capability": "CAP-27",
+          "title": "General ledger",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "General ledger per account and period."
+        },
+        {
+          "id": "E9.1.06",
+          "type": "Story",
+          "capability": "CAP-27",
+          "title": "Detailed ledgers",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Ledgers per account by partner or member."
+        },
+        {
+          "id": "E9.1.07",
+          "type": "Story",
+          "capability": "CAP-27",
+          "title": "Opening balances",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Enter opening balances when a cooperative starts."
+        },
+        {
+          "id": "E9.1.08",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Posting API for other modules",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Posting interface that Inventory and Trading call inside their own transaction."
+        },
+        {
+          "id": "E9.1.09",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Accounting core tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for balanced vouchers and period rules; ledgers balance for a test period."
+        },
+        {
+          "id": "E9.2",
+          "type": "Epic",
+          "capability": "CAP-10",
+          "title": "Capital contributions",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Contribution records per member, contribution history; posts accounting vouchers."
+        },
+        {
+          "id": "E9.2.01",
+          "type": "Story",
+          "capability": "CAP-10",
+          "title": "Contribution records",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Record a capital contribution per member."
+        },
+        {
+          "id": "E9.2.02",
+          "type": "Story",
+          "capability": "CAP-10",
+          "title": "Contribution history",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "History and total contribution per member."
+        },
+        {
+          "id": "E9.2.03",
+          "type": "Task",
+          "capability": "CAP-10",
+          "title": "Contribution voucher posting",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Create the accounting voucher in Coop for each contribution through the posting API."
+        },
+        {
+          "id": "E9.2.04",
+          "type": "Task",
+          "capability": "CAP-10",
+          "title": "Contribution tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Unit tests for contribution rules; Playwright API tests."
+        },
+        {
+          "id": "E9.3",
+          "type": "Epic",
+          "capability": "CAP-27",
+          "title": "Inventory postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Vouchers generated in the same transaction from input receipts and issues, credit sales to members and produce stock movements."
+        },
+        {
+          "id": "E9.3.01",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Posting account mapping",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Configure the accounts used by each inventory operation."
+        },
+        {
+          "id": "E9.3.02",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Input receipt postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Voucher from an input receipt, in the same transaction as the receipt."
+        },
+        {
+          "id": "E9.3.03",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Input issue and credit sale postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Voucher from an input issue and from a credit sale to a member."
+        },
+        {
+          "id": "E9.3.04",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Produce stock postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Voucher from produce goods receipts and issues."
+        },
+        {
+          "id": "E9.3.05",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Inventory posting tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "A failed posting rolls back the stock movement; vouchers balance."
+        },
+        {
+          "id": "E9.4",
+          "type": "Epic",
+          "capability": "CAP-27",
+          "title": "Trading postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Vouchers generated in the same transaction from produce purchases, debt offsets, sales, receivables, payables, payments and e-invoices."
+        },
+        {
+          "id": "E9.4.01",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Purchase and payable postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Voucher from a produce purchase and its payable to the member."
+        },
+        {
+          "id": "E9.4.02",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Debt offset postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Voucher from offsetting a member's input debt."
+        },
+        {
+          "id": "E9.4.03",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Sales and receivable postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Voucher from a sale and its receivable."
+        },
+        {
+          "id": "E9.4.04",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Payment postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Voucher from each payment received and made."
+        },
+        {
+          "id": "E9.4.05",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "E-invoice postings",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Voucher from an issued and a cancelled e-invoice."
+        },
+        {
+          "id": "E9.4.06",
+          "type": "Task",
+          "capability": "CAP-27",
+          "title": "Trading posting tests",
+          "status": "Backlog",
+          "priority": "Medium",
+          "description": "Vouchers are created in the same transaction and ledgers balance for a test period (M9 exit criterion)."
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    },
+    {
+      "id": "m10-reporting",
+      "name": "M10. Reporting",
+      "key": "id",
+      "columns": [
+        {
+          "key": "id",
+          "kind": "code",
+          "label": "Item ID",
+          "width": 11
+        },
+        {
+          "key": "type",
+          "kind": "icon",
+          "filter": "select",
+          "options": [
+            "Epic",
+            "Story",
+            "Task"
+          ],
+          "label": "Type",
+          "icons": {
+            "Epic": "epic",
+            "Story": "story",
+            "Task": "task"
+          },
+          "display": "lead"
+        },
+        {
+          "key": "status",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Backlog",
+            "Todo",
+            "Doing",
+            "Done"
+          ],
+          "tones": {
+            "Backlog": "neutral",
+            "Todo": "neutral",
+            "Doing": "info",
+            "Done": "success"
+          },
+          "label": "Status",
+          "width": 12
+        },
+        {
+          "key": "priority",
+          "kind": "badge",
+          "filter": "chips",
+          "options": [
+            "Highest",
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "tones": {
+            "Highest": "brand",
+            "High": "info",
+            "Medium": "neutral",
+            "Low": "neutral"
+          },
+          "label": "Priority",
+          "width": 10
+        },
+        {
+          "key": "capability",
+          "kind": "ref",
+          "refSheet": "capabilities",
+          "refLabel": "name",
+          "filter": "select",
+          "label": "Capability ID",
+          "width": 24
+        },
+        {
+          "key": "title",
+          "kind": "title",
+          "label": "Title",
+          "width": 28
+        },
+        {
+          "key": "description",
+          "kind": "text",
+          "label": "Description",
+          "width": 90
+        }
+      ],
+      "rows": [
+        {
+          "id": "E10.1",
+          "type": "Epic",
+          "capability": "CAP-28",
+          "title": "Financial statements and management reports",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Financial statements, internal management reports, export to Excel/PDF."
+        },
+        {
+          "id": "E10.1.01",
+          "type": "Story",
+          "capability": "CAP-28",
+          "title": "Financial statements",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Financial statements of the cooperative accounting regime for a period."
+        },
+        {
+          "id": "E10.1.02",
+          "type": "Story",
+          "capability": "CAP-28",
+          "title": "Internal management reports",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Management reports such as debts, stock, revenue and cost."
+        },
+        {
+          "id": "E10.1.03",
+          "type": "Story",
+          "capability": "CAP-28",
+          "title": "Report filters",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Select the period and compare periods."
+        },
+        {
+          "id": "E10.1.04",
+          "type": "Task",
+          "capability": "CAP-28",
+          "title": "Export to Excel",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Export reports to Excel."
+        },
+        {
+          "id": "E10.1.05",
+          "type": "Task",
+          "capability": "CAP-28",
+          "title": "Export to PDF",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Export reports to PDF."
+        },
+        {
+          "id": "E10.1.06",
+          "type": "Task",
+          "capability": "CAP-28",
+          "title": "Reporting tests",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Statements for a full year are produced from test data (M10 exit criterion)."
+        },
+        {
+          "id": "E10.2",
+          "type": "Epic",
+          "capability": "CAP-29",
+          "title": "Tax declaration and finalization",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Tax declaration forms, year-end tax finalization, period closing."
+        },
+        {
+          "id": "E10.2.01",
+          "type": "Story",
+          "capability": "CAP-29",
+          "title": "Tax declaration forms",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Prepare tax declaration forms from the books."
+        },
+        {
+          "id": "E10.2.02",
+          "type": "Story",
+          "capability": "CAP-29",
+          "title": "Year-end tax finalization",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Prepare the year-end tax finalization."
+        },
+        {
+          "id": "E10.2.03",
+          "type": "Story",
+          "capability": "CAP-29",
+          "title": "Period closing",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Check for unposted vouchers and balanced ledgers, then close the period so it can no longer change."
+        },
+        {
+          "id": "E10.2.04",
+          "type": "Task",
+          "capability": "CAP-29",
+          "title": "Declaration export",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Export declarations in the required format."
+        },
+        {
+          "id": "E10.2.05",
+          "type": "Task",
+          "capability": "CAP-29",
+          "title": "Tax tests",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Declarations for a full year are produced from test data."
+        },
+        {
+          "id": "E10.3",
+          "type": "Epic",
+          "capability": "CAP-36",
+          "title": "Cooperative dashboard",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Overview of area, crop seasons, yield and finances."
+        },
+        {
+          "id": "E10.3.01",
+          "type": "Task",
+          "capability": "CAP-36",
+          "title": "Dashboard aggregation APIs",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Summary endpoints in Farm (area, crop seasons, yield) and Coop (finances) behind read permissions."
+        },
+        {
+          "id": "E10.3.02",
+          "type": "Story",
+          "capability": "CAP-36",
+          "title": "Area and crop season widgets",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Growing area total and crop seasons by status."
+        },
+        {
+          "id": "E10.3.03",
+          "type": "Story",
+          "capability": "CAP-36",
+          "title": "Yield widgets",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Estimated, harvested and sold yield."
+        },
+        {
+          "id": "E10.3.04",
+          "type": "Story",
+          "capability": "CAP-36",
+          "title": "Finance widgets",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Receivables, payables, revenue and cost."
+        },
+        {
+          "id": "E10.3.05",
+          "type": "Task",
+          "capability": "CAP-36",
+          "title": "Dashboard composition",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Admin portal dashboard that shows only the widgets the user has permission for, with caching."
+        },
+        {
+          "id": "E10.3.06",
+          "type": "Task",
+          "capability": "CAP-36",
+          "title": "Dashboard tests",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Dashboard shows live data (M10 exit criterion)."
+        },
+        {
+          "id": "E10.4",
+          "type": "Epic",
+          "capability": "CAP-06",
+          "title": "Subscription plans and billing",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Plans, entitlements enforced per tenant, billing records, platform administration screens."
+        },
+        {
+          "id": "E10.4.01",
+          "type": "Story",
+          "capability": "CAP-06",
+          "title": "Plans and entitlements",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Subscription plans with entitlements (features and limits), including a free plan for pilot tenants."
+        },
+        {
+          "id": "E10.4.02",
+          "type": "Story",
+          "capability": "CAP-06",
+          "title": "Tenant subscription",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Assign a plan to a tenant; new tenants start on the free plan."
+        },
+        {
+          "id": "E10.4.03",
+          "type": "Task",
+          "capability": "CAP-06",
+          "title": "Entitlement enforcement",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Services check the tenant's entitlements, cached and invalidated by event."
+        },
+        {
+          "id": "E10.4.04",
+          "type": "Story",
+          "capability": "CAP-07",
+          "title": "Billing records",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Generate billing records per tenant."
+        },
+        {
+          "id": "E10.4.05",
+          "type": "Story",
+          "capability": "CAP-07",
+          "title": "Platform administration screens",
+          "status": "Backlog",
+          "priority": "Low",
+          "description": "Platform staff screens for plans, subscriptions and billing."
+        },
+        {
+          "id": "E10.4.06",
+          "type": "Task",
+          "capability": "CAP-06",
+          "title": "Subscription tests",
+          "status": "Backlog",
+          "priority": "High",
+          "description": "Entitlements are enforced per tenant and billing records are generated (M10 exit criterion)."
+        }
+      ],
+      "hierarchy": {
+        "column": "type",
+        "parentValue": "Epic"
+      }
+    }
+  ]
+}
+  </script>
+  <script src="shared/docs.js"></script>
+</body>
+</html>

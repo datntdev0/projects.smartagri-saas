@@ -12,7 +12,7 @@ python -m http.server 8765
 # http://localhost:8765/admin/#t-dashboard
 ```
 
-- Start page: `#sign-in` (sample accounts for each role) or `#t-dashboard`.
+- Start page: `#sign-in` (add `?demo` to the URL to show sample accounts for each role and the screen-state switcher) or `#t-dashboard`.
 - Top bar: language (VI / EN / 中), light/dark toggle, notifications, user menu → **View as role** (administrator, technical officer, accountant).
 - Sidebar header: workspace switcher → cooperative workspace, an onboarding cooperative, or **Smartagri Platform** (host admin).
 - `Ctrl/⌘ K`: command palette. Log review: `A` approve, `R` send back, `J/K` next/previous.

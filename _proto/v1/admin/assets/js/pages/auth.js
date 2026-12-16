@@ -11,8 +11,6 @@ i18nAdd({
   "au.forgot": ["Quên mật khẩu?", "Forgot password?", "忘记密码？"],
   "au.remember": ["Ghi nhớ đăng nhập trên thiết bị này", "Keep me signed in on this device", "在此设备上保持登录"],
   "au.or": ["hoặc", "or", "或"],
-  "au.google": ["Tiếp tục với Google", "Continue with Google", "使用 Google 继续"],
-  "au.zalo": ["Tiếp tục với Zalo", "Continue with Zalo", "使用 Zalo 继续"],
   "au.noAccount": ["HTX chưa dùng Smartagri?", "Cooperative not on Smartagri yet?", "合作社尚未使用 Smartagri？"],
   "au.registerCoop": ["Đăng ký hợp tác xã", "Register a cooperative", "注册合作社"],
   "au.demo": ["Vào nhanh bằng tài khoản mẫu", "Jump in with a sample account", "使用示例账号快速进入"],
@@ -47,23 +45,17 @@ i18nAdd({
   "ob.later": ["Để sau", "Later", "稍后"]
 });
 
-function authArt() {
-  const scene = '<svg viewBox="0 0 600 360" style="width:100%;height:auto;margin-top:auto" aria-hidden="true"><defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0f2a1f"/><stop offset="1" stop-color="#101010"/></linearGradient></defs><rect width="600" height="360" fill="url(#sky)" rx="12"/><circle cx="470" cy="80" r="34" fill="#00d992" opacity=".18"/><path d="M0 250 Q150 200 300 235 T600 220 V360 H0Z" fill="#163a2b"/><path d="M0 290 Q160 260 320 285 T600 275 V360 H0Z" fill="#1d4a37"/>' + orchardRow(40, 238, 9, 26, "#2f6b4f") + orchardRow(20, 282, 11, 32, "#3a8562") + '<g transform="translate(360 150)"><rect width="170" height="92" rx="10" fill="#151515" stroke="#3d3a39"/><text x="14" y="26" fill="#8b949e" font-size="11" font-family="Inter">66-PUC-SR0012-00031</text><text x="14" y="52" fill="#f2f2f2" font-size="18" font-weight="600" font-family="Inter">92%</text><rect x="14" y="66" width="142" height="6" rx="3" fill="#2a2827"/><rect x="14" y="66" width="130" height="6" rx="3" fill="#00d992"/></g><g transform="translate(70 70)"><rect width="150" height="64" rx="10" fill="#151515" stroke="#3d3a39"/><circle cx="24" cy="32" r="10" fill="#00d992"/><text x="44" y="29" fill="#f2f2f2" font-size="12" font-weight="600" font-family="Inter">QR · LSP-66PH</text><text x="44" y="46" fill="#8b949e" font-size="11" font-family="Inter">Monthong · 2.4 t</text></g></svg>';
-  return '<div class="auth-art"><div class="row" style="gap:10px">' + brandMark(26) + '<b style="font-size:18px;color:#fff">Smartagri</b></div><h1 style="color:#fff;font-size:40px;line-height:1.1;font-weight:400;letter-spacing:-0.65px;margin-top:56px;max-width:520px">' + esc(t("au.heroTitle")) + '</h1><p style="color:#bdbdbd;margin-top:16px;max-width:480px;font-size:16px;line-height:1.65">' + esc(t("au.heroText")) + "</p>" + scene + "</div>";
-}
-
-function orchardRow(x0, y, n, r, color) {
-  let s = "";
-  for (let i = 0; i < n; i++) s += '<circle cx="' + (x0 + i * (600 / n)) + '" cy="' + (y - (i % 2) * 6) + '" r="' + r + '" fill="' + color + '"/><rect x="' + (x0 + i * (600 / n) - 2) + '" y="' + y + '" width="4" height="' + r + '" fill="#4a3826"/>';
-  return s;
+function authArt(art) {
+  const illustration = '<div class="auth-illus"><img src="assets/img/' + art + '.jpg" alt=""></div>';
+  return '<div class="auth-art"><div class="row" style="gap:10px">' + brandMark(26) + '<b style="font-size:18px;color:#fff">Smartagri</b></div><h1 style="color:#fff;font-size:40px;line-height:1.1;font-weight:400;letter-spacing:-0.65px;margin-top:56px;max-width:520px">' + esc(t("au.heroTitle")) + '</h1><p style="color:#bdbdbd;margin-top:16px;max-width:480px;font-size:16px;line-height:1.65">' + esc(t("au.heroText")) + "</p>" + illustration + "</div>";
 }
 
 function authTopBar() {
   return '<div class="row-between"><span></span><div class="row">' + segmented(SA.i18n.langs.map(langSeg), SA.state.lang, "setLang") + themeToggleHtml() + "</div></div>";
 }
 
-function authLayout(inner, maxWidth) {
-  return '<div class="auth">' + authArt() + '<div class="auth-form">' + authTopBar() + '<div class="inner"' + (maxWidth ? ' style="max-width:' + maxWidth + 'px"' : "") + ">" + inner + "</div></div></div>";
+function authLayout(inner, maxWidth, art) {
+  return '<div class="auth">' + authArt(art || "sign-in") + '<div class="auth-form">' + authTopBar() + '<div class="inner"' + (maxWidth ? ' style="max-width:' + maxWidth + 'px"' : "") + ">" + inner + "</div></div></div>";
 }
 
 function langSeg(l) {
@@ -74,11 +66,15 @@ function demoAccount(role, name, sub, target) {
   return '<button type="button" class="list-item clickable" data-act="authDemo" data-arg="' + role + "|" + target + '" style="width:100%;text-align:left;border:1px solid var(--sa-hairline);border-radius:8px;margin-top:8px">' + avatar(name, "sm") + '<span class="li-main"><span class="li-title" style="display:block">' + esc(name) + '</span><span class="li-sub">' + esc(sub) + "</span></span>" + icon("arrowRight", 16) + "</button>";
 }
 
+function demoAccounts() {
+  if (!demoMode()) return "";
+  return '<div class="mt-xl"><div class="field-label">' + esc(t("au.demo")) + "</div>" + demoAccount("admin", "Nguyễn Minh Khoa", t("role.admin") + " · HTX Thuận Phát", "t-dashboard") + demoAccount("officer", "Lê Hoàng Nam", t("role.officer") + " · HTX Thuận Phát", "t-logs") + demoAccount("accountant", "Trần Ngọc Ánh", t("role.accountant") + " · HTX Thuận Phát", "t-purchases") + demoAccount("platform", "Đoàn Gia Huy", t("role.platform") + " · Smartagri", "h-dashboard") + "</div>";
+}
+
 function renderSignIn(param) {
   const state = param || "default";
-  const form = '<form data-submit="signIn" class="stack mt-xl" onsubmit="return false">' + field(t("au.identifier"), inputEl({ id: "si-id", value: "khoa.nm@htx-thuanphat.vn", invalid: state === "invalid" })) + field(t("au.password"), pwInput("si-pw", { value: "Thuanphat2026", invalid: state === "invalid" })) + '<div class="row-between">' + checkEl(esc(t("au.remember")), true) + '<a href="#idp-forgot">' + esc(t("au.forgot")) + "</a></div>" + btn(t("au.signIn"), { variant: "primary", block: true, act: "authSignIn", disabled: state === "limited" }) + '<div class="row small mute" style="gap:12px"><span class="divider grow" style="margin:0"></span>' + esc(t("au.or")) + '<span class="divider grow" style="margin:0"></span></div><div class="grid g-2">' + btn(t("au.google"), { icon: "globe", disabled: true, title: t("idp.soon") }) + btn(t("au.zalo"), { icon: "message", disabled: true, title: t("idp.soon") }) + '</div><p class="small mute center" style="margin-top:-8px">' + esc(t("idp.socialSoon")) + "</p></form>";
-  const demo = '<div class="mt-xl"><div class="field-label">' + esc(t("au.demo")) + "</div>" + demoAccount("admin", "Nguyễn Minh Khoa", t("role.admin") + " · HTX Thuận Phát", "t-dashboard") + demoAccount("officer", "Lê Hoàng Nam", t("role.officer") + " · HTX Thuận Phát", "t-logs") + demoAccount("accountant", "Trần Ngọc Ánh", t("role.accountant") + " · HTX Thuận Phát", "t-purchases") + demoAccount("platform", "Đoàn Gia Huy", t("role.platform") + " · Smartagri", "h-dashboard") + "</div>";
-  return authLayout('<h1 style="font-size:28px">' + esc(t("au.signIn")) + '</h1><p class="body mt-sm">' + esc(t("au.signInSub")) + "</p>" + idpClientChip() + signInAlert(state) + form + demo + '<p class="small mute mt-xl center">' + esc(t("au.noAccount")) + ' <a href="#register">' + esc(t("au.registerCoop")) + "</a></p>" + idpStates("sign-in", ["default", "invalid", "limited", "signedout"], state));
+  const form = '<form data-submit="signIn" class="stack mt-xl" onsubmit="return false">' + field(t("au.identifier"), inputEl({ id: "si-id", value: demoMode() ? "khoa.nm@htx-thuanphat.vn" : "", invalid: state === "invalid" })) + field(t("au.password"), pwInput("si-pw", { value: demoMode() ? "Thuanphat2026" : "", invalid: state === "invalid" })) + '<div class="row-between" style="flex-wrap:wrap;gap:8px 12px">' + checkEl(esc(t("au.remember")), true) + '<a href="#idp-forgot" style="white-space:nowrap">' + esc(t("au.forgot")) + "</a></div>" + btn(t("au.signIn"), { variant: "primary", block: true, act: "authSignIn", disabled: state === "limited" }) + "</form>";
+  return authLayout('<h1 style="font-size:28px">' + esc(t("au.signIn")) + '</h1><p class="body mt-sm">' + esc(t("au.signInSub")) + "</p>" + idpClientChip() + signInAlert(state) + form + demoAccounts() + '<p class="small mute mt-xl center">' + esc(t("au.noAccount")) + ' <a href="#register">' + esc(t("au.registerCoop")) + "</a></p>" + idpStates("sign-in", ["default", "invalid", "limited", "signedout"], state), 0, state === "signedout" ? "logout" : "sign-in");
 }
 
 function actAuthSignIn() {

@@ -1,6 +1,4 @@
 i18nAdd({
-  "idp.soon": ["Sắp có", "Coming soon", "即将推出"],
-  "idp.socialSoon": ["Đăng nhập bằng Google/Zalo sẽ có ở giai đoạn sau.", "Google/Zalo sign-in comes in a later phase.", "Google/Zalo 登录将在后续阶段提供。"],
   "idp.continueTo": ["Đăng nhập để tiếp tục tới", "Sign in to continue to", "登录以继续访问"],
   "idp.states": ["Prototype · trạng thái màn hình", "Prototype · screen states", "原型 · 页面状态"],
   "idp.st.default": ["Mặc định", "Default", "默认"],
@@ -138,6 +136,7 @@ function idpStateLink(route, current, s) {
 }
 
 function idpStates(route, states, current) {
+  if (!demoMode()) return "";
   let html = "";
   for (const s of states) html += idpStateLink(route, current, s);
   return '<div class="proto-states"><span class="small mute">' + icon("layers", 13) + esc(t("idp.states")) + '</span><div class="chips">' + html + "</div></div>";
@@ -313,16 +312,16 @@ function renderIdpLogout(param) {
   let inner;
   if (state === "done") inner = idpResult("logout", "brand", t("idp.lo.done"), esc(t("idp.lo.doneText")), btn(t("idp.lo.again"), { variant: "primary", block: true, act: "nav", arg: "sign-in" }));
   else inner = idpTitle(t("idp.lo.title")) + '<div class="idp-signed mt-lg">' + person(u.name, esc(u.email || fmtPhone(u.phone))) + '</div><p class="body mt-lg">' + esc(t("idp.lo.text")) + '</p><div class="row mt-xl" style="justify-content:flex-end">' + btn(t("c.cancel"), { act: "nav", arg: "account" }) + btn(t("idp.lo.go"), { variant: "primary", icon: "logout", act: "nav", arg: "idp-logout--done" }) + "</div>";
-  return authLayout(inner + idpStates("idp-logout", ["default", "done"], state) + idpFoot());
+  return authLayout(inner + idpStates("idp-logout", ["default", "done"], state) + idpFoot(), 0, "logout");
 }
 
 function renderIdpError(param) {
   const state = param || "redirect";
   const server = state === "server";
   const corr = server ? "0HN8K2Q4V7T1:0000001A" : "0HN8K2Q4V7T1:00000003";
-  const details = kv(server ? [[t("idp.er.code"), '<span class="mono">server_error</span>'], [t("idp.er.corr"), codeChip(corr)], [t("c.time"), esc(fmtDateTime(SA.iamNow))]] : [[t("idp.er.code"), '<span class="mono">invalid_request</span>'], [t("idp.er.desc"), '<span class="mono small break">The specified \'redirect_uri\' is not valid for this client application.</span>'], ["client_id", '<span class="mono">app-admin</span>'], [t("idp.er.corr"), codeChip(corr)], [t("c.time"), esc(fmtDateTime(SA.iamNow))]]);
+  const details = kv(server ? [[t("idp.er.code"), '<span class="mono">server_error</span>'], [t("idp.er.corr"), codeChip(corr, { wrap: true })], [t("c.time"), esc(fmtDateTime(SA.iamNow))]] : [[t("idp.er.code"), '<span class="mono">invalid_request</span>'], [t("idp.er.desc"), '<span class="mono small break">The specified \'redirect_uri\' is not valid for this client application.</span>'], ["client_id", '<span class="mono">app-admin</span>'], [t("idp.er.corr"), codeChip(corr, { wrap: true })], [t("c.time"), esc(fmtDateTime(SA.iamNow))]]);
   const inner = '<div class="idp-result" style="align-items:flex-start;text-align:left"><div class="e-icon danger">' + icon("alert", 26) + '</div><h1 style="font-size:24px">' + esc(t(server ? "idp.er.server" : "idp.er.title")) + '</h1><p class="body">' + esc(t(server ? "idp.er.serverText" : "idp.er.text")) + '</p></div><div class="card pad mt-lg">' + details + '</div><div class="row mt-xl">' + btn(t("idp.back"), { variant: "primary", act: "nav", arg: "sign-in" }) + btn(t("idp.er.support"), { icon: "mail", act: "copy", arg: corr }) + "</div>";
-  return authLayout(inner + idpStates("idp-error", ["redirect", "server"], state) + idpFoot());
+  return authLayout(inner + idpStates("idp-error", ["redirect", "server"], state) + idpFoot(), 0, server ? "error" : "oidc-error");
 }
 
 function accUser() {

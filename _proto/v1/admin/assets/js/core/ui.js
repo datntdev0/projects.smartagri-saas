@@ -10,6 +10,10 @@ function escChar(c) {
   return ESC_MAP[c];
 }
 
+function demoMode() {
+  return new URLSearchParams(location.search).has("demo");
+}
+
 function esc(value) {
   return String(value == null ? "" : value).replace(/[&<>"']/g, escChar);
 }

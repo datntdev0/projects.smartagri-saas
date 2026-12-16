@@ -112,6 +112,8 @@
 .auth { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--sa-surface); }
 .auth-art { position: relative; overflow: hidden; background: var(--sa-ink-strong); color: #f2f2f2; display: flex; flex-direction: column; padding: 32px 40px; }
 :root[data-theme="dark"] .auth-art { background: #0a0a0a; border-right: 1px solid var(--sa-hairline); }
+.auth-illus { margin-top: auto; border-radius: 16px; overflow: hidden; }
+.auth-illus img { display: block; width: 100%; height: min(46vh, 440px); object-fit: cover; }
 .auth-form { display: flex; flex-direction: column; padding: 24px 40px; overflow-y: auto; }
 .auth-form .inner { width: 100%; max-width: 420px; margin: auto; padding: 32px 0; }
 

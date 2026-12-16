@@ -26,5 +26,5 @@ function flagIcon(lang) {
 
 function brandMark(size) {
   const s = size || 22;
-  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-9 5.5-14.5 16-16-1.2 10.2-6.8 16-16 16z" fill="#00d992"/><path d="M4.5 19.5 13.5 10.5" stroke="#06120d" stroke-width="2" stroke-linecap="round"/></svg>';
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true"><path fill="#00d992" d="M 24 5 H 56 A 14 14 0 0 1 42 19 H 24 A 3 3 0 0 0 24 25 H 33.83 L 24.83 39 H 24 A 17 17 0 0 1 24 5 Z M 40 59 H 8 A 14 14 0 0 1 22 45 H 40 A 3 3 0 0 0 40 39 H 30.17 L 39.17 25 H 40 A 17 17 0 0 1 40 59 Z"/></svg>';
 }

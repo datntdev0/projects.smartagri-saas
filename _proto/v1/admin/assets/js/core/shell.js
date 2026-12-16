@@ -269,7 +269,7 @@ function renderApp(keepScroll) {
   const body = canSee(def) ? def.render(r.param) : forbiddenHtml(def);
   const crumbs = def.crumbs ? def.crumbs(r.param) : defaultCrumbs(r.name);
   const activeNav = def.nav || r.name;
-  const banner = SA.state.demoBanner ? '<div class="banner-demo">' + icon("info", 14) + "<span>" + esc(t("sh.demoBanner")) + '</span><span class="grow"></span><button type="button" class="banner-close" data-act="hideBanner" aria-label="' + esc(t("c.close")) + '" title="' + esc(t("c.close")) + '">' + icon("x", 14) + "</button></div>" : "";
+  const banner = demoMode() && SA.state.demoBanner ? '<div class="banner-demo">' + icon("info", 14) + "<span>" + esc(t("sh.demoBanner")) + '</span><span class="grow"></span><button type="button" class="banner-close" data-act="hideBanner" aria-label="' + esc(t("c.close")) + '" title="' + esc(t("c.close")) + '">' + icon("x", 14) + "</button></div>" : "";
   root.innerHTML = banner + '<div class="app' + (SA.state.collapsed ? " collapsed" : "") + '">' + sidebarHtml(activeNav) + '<div class="main">' + topbarHtml(crumbs) + '<main class="content" id="content">' + body + '</main></div><div class="nav-scrim" data-act="toggleNav"></div></div>';
   fitTables(root);
   root.querySelector(".sidebar-nav").scrollTop = navTop;
